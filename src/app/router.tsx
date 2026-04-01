@@ -9,6 +9,10 @@ import { AuthLayout } from '@/layouts/auth-layout'
 import { LoginPage } from '@/features/auth/login-page'
 import { RequireAuth } from '@/features/auth/require-auth'
 import { useAuthStore } from '@/features/auth/store'
+import { ClientsPage } from '@/features/clients/clients-page'
+import { RedatorPage } from '@/features/pipelines/redator/redator-page'
+import { FilmmakerPage } from '@/features/pipelines/filmmaker/filmmaker-page'
+import { EditorPage } from '@/features/pipelines/editor/editor-page'
 
 // ── Root ──
 const rootRoute = createRootRoute()
@@ -41,15 +45,11 @@ const appLayoutRoute = createRoute({
   ),
 })
 
-// ── Dashboard (admin) ──
+// ── Dashboard (admin — all authenticated users land here, non-admin sees redirect) ──
 const dashboardRoute = createRoute({
   getParentRoute: () => appLayoutRoute,
   path: '/',
-  component: () => (
-    <RequireAuth roles={['admin']}>
-      <PageShell title="Dashboard" />
-    </RequireAuth>
-  ),
+  component: () => <PageShell title="Dashboard" />,
 })
 
 // ── Pipelines ──
@@ -58,7 +58,7 @@ const pipelineRedatorRoute = createRoute({
   path: '/pipeline/redator',
   component: () => (
     <RequireAuth roles={['admin', 'redator']}>
-      <PageShell title="Pipeline — Redator" />
+      <RedatorPage />
     </RequireAuth>
   ),
 })
@@ -68,7 +68,7 @@ const pipelineFilmmakerRoute = createRoute({
   path: '/pipeline/filmmaker',
   component: () => (
     <RequireAuth roles={['admin', 'filmmaker']}>
-      <PageShell title="Pipeline — Filmmaker" />
+      <FilmmakerPage />
     </RequireAuth>
   ),
 })
@@ -78,7 +78,7 @@ const pipelineEditorRoute = createRoute({
   path: '/pipeline/editor',
   component: () => (
     <RequireAuth roles={['admin', 'editor']}>
-      <PageShell title="Pipeline — Editor" />
+      <EditorPage />
     </RequireAuth>
   ),
 })
@@ -100,7 +100,7 @@ const clientsRoute = createRoute({
   path: '/clients',
   component: () => (
     <RequireAuth roles={['admin', 'redator']}>
-      <PageShell title="Clientes" />
+      <ClientsPage />
     </RequireAuth>
   ),
 })

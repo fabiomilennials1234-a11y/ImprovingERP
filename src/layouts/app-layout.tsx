@@ -62,7 +62,7 @@ export function AppLayout() {
         </header>
 
         {/* Page content */}
-        <div className="flex-1 overflow-y-auto p-6">
+        <div className="flex flex-1 flex-col overflow-hidden p-6">
           <Outlet />
         </div>
       </main>
