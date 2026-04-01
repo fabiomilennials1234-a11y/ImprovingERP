@@ -40,9 +40,7 @@ export function useApproveCard() {
       const currentIndex = config.stages.findIndex((s) => s.key === cardStage)
       if (currentIndex === -1) throw new Error('Stage not found in pipeline config')
 
-      // Safe: we verified currentIndex !== -1, and the next stage must exist for approval flows
-      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-      const nextStage = config.stages[currentIndex + 1]!
+      const nextStage = config.stages[currentIndex + 1]
 
       if (!nextStage) throw new Error('No next stage after approval')
 

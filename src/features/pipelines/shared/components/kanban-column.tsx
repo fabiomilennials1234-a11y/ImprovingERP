@@ -57,7 +57,7 @@ export function KanbanColumn({
               stageConfig={stage}
               pipeline={pipeline}
               isAdmin={isAdmin}
-              onClick={() => onCardClick(card)}
+              onClick={() => { onCardClick(card) }}
             />
           ))}
         </SortableContext>

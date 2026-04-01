@@ -5,6 +5,7 @@ import { Plus, X, Loader2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { supabase } from '@/shared/lib/supabase'
 import type { PipelineType } from '@/shared/types'
+import type { KanbanCard } from '@/shared/types/database'
 
 interface CreateCardDialogProps {
   pipeline: PipelineType
@@ -15,24 +16,26 @@ export function CreateCardDialog({ pipeline }: CreateCardDialogProps) {
   const [projectId, setProjectId] = useState('')
   const queryClient = useQueryClient()
 
+  type ProjectWithClient = { id: string; title: string; client_id: string; clients: { name: string } | null }
+
   const { data: projects } = useQuery({
     queryKey: ['projects', 'active'],
-    queryFn: async () => {
-      const { data, error } = await supabase
+    queryFn: async (): Promise<ProjectWithClient[]> => {
+      const result = await supabase
         .from('projects')
         .select('id, title, client_id, clients(name)')
         .eq('status', 'active')
         .order('created_at', { ascending: false })
 
-      if (error) throw error
-      return data
+      if (result.error) throw result.error
+      return result.data as unknown as ProjectWithClient[]
     },
     enabled: open,
   })
 
   const createCard = useMutation({
-    mutationFn: async (selectedProjectId: string) => {
-      const { data, error } = await supabase
+    mutationFn: async (selectedProjectId: string): Promise<KanbanCard> => {
+      const result = await supabase
         .from('kanban_cards')
         .insert({
           project_id: selectedProjectId,
@@ -46,8 +49,8 @@ export function CreateCardDialog({ pipeline }: CreateCardDialogProps) {
         .select()
         .single()
 
-      if (error) throw error
-      return data
+      if (result.error) throw result.error
+      return result.data as unknown as KanbanCard
     },
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['kanban_cards', pipeline] })
@@ -58,7 +61,7 @@ export function CreateCardDialog({ pipeline }: CreateCardDialogProps) {
     onError: () => toast.error('Erro ao criar card'),
   })
 
-  function handleSubmit(e: React.FormEvent) {
+  function handleSubmit(e: React.SyntheticEvent<HTMLFormElement>) {
     e.preventDefault()
     if (!projectId) return
     createCard.mutate(projectId)
@@ -96,14 +99,14 @@ export function CreateCardDialog({ pipeline }: CreateCardDialogProps) {
               <select
                 id="project-select"
                 value={projectId}
-                onChange={(e) => setProjectId(e.target.value)}
+                onChange={(e) => { setProjectId(e.target.value) }}
                 required
                 className="bg-background border-border text-foreground focus:border-accent focus:ring-accent/20 w-full rounded-lg border px-3 py-2.5 text-sm outline-none transition focus:ring-2"
               >
                 <option value="">Selecione um projeto</option>
                 {projects?.map((p) => (
                   <option key={p.id} value={p.id}>
-                    {p.title} — {(p as Record<string, any>).clients?.name}
+                    {p.title} — {p.clients?.name}
                   </option>
                 ))}
               </select>

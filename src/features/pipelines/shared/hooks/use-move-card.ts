@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { supabase } from '@/shared/lib/supabase'
 import type { PipelineType } from '@/shared/types'
+import type { KanbanCard } from '@/shared/types/database'
 
 interface MoveCardInput {
   cardId: string
@@ -13,8 +14,8 @@ export function useMoveCard() {
   const queryClient = useQueryClient()
 
   return useMutation({
-    mutationFn: async ({ cardId, toStage, toPosition }: MoveCardInput) => {
-      const { data, error } = await supabase
+    mutationFn: async ({ cardId, toStage, toPosition }: MoveCardInput): Promise<KanbanCard> => {
+      const result = await supabase
         .from('kanban_cards')
         .update({
           stage: toStage,
@@ -24,8 +25,8 @@ export function useMoveCard() {
         .select()
         .single()
 
-      if (error) throw error
-      return data
+      if (result.error) throw result.error
+      return result.data as unknown as KanbanCard
     },
     onSuccess: (_data, variables) => {
       void queryClient.invalidateQueries({

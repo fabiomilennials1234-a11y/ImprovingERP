@@ -67,7 +67,8 @@ export function KanbanBoard({ pipeline }: KanbanBoardProps) {
       if (card.is_blocked && !isAdmin) return
 
       // Determine target stage
-      const targetStage = (over.data?.current?.stage as string) ?? card.stage
+      const stageFromDrop = over.data.current?.stage as string | undefined
+      const targetStage = stageFromDrop ?? card.stage
 
       // Calculate new position
       const targetCards = cardsByStage[targetStage] ?? []
@@ -163,7 +164,7 @@ export function KanbanBoard({ pipeline }: KanbanBoardProps) {
           card={selectedCard}
           pipeline={pipeline}
           isAdmin={isAdmin}
-          onClose={() => setSelectedCard(null)}
+          onClose={() => { setSelectedCard(null) }}
         />
       )}
     </div>

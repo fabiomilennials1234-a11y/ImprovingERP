@@ -369,7 +369,7 @@ function ApprovalsTab({
           <p className="text-foreground text-sm font-medium">Ação de aprovação</p>
           <textarea
             value={feedback}
-            onChange={(e) => setFeedback(e.target.value)}
+            onChange={(e) => { setFeedback(e.target.value) }}
             placeholder="Feedback (obrigatório para rejeição)"
             rows={3}
             className="bg-muted border-border text-foreground placeholder:text-muted-foreground w-full rounded-md border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-white/20"
@@ -594,7 +594,7 @@ export function CardDetailSheet({ card, pipeline, isAdmin, onClose }: CardDetail
       if (e.key === 'Escape') onClose()
     }
     window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
+    return () => { window.removeEventListener('keydown', handleKeyDown) }
   }, [onClose])
 
   // Find next stage for "move to" button
