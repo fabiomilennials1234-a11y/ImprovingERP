@@ -21,7 +21,8 @@ export type RedatorStage =
   | 'a_fazer'
   | 'fazendo'
   | 'feito'
-  | 'aprovado_gestor'
+  | 'aprovacao_gestor'
+  | 'aprovacao_cliente'
   | 'ajustes'
 
 export type FilmmakerStage =
@@ -32,14 +33,18 @@ export type FilmmakerStage =
   | 'decupagem'
   | 'subindo_drive'
   | 'pronto_para_edicao'
+  | 'aprovacao_gestor'
+  | 'ajustes'
 
 export type EditorStage =
   | 'backlog'
   | 'a_fazer'
   | 'fazendo'
   | 'pronto'
-  | 'ajustes'
+  | 'aprovacao_gestor'
+  | 'aprovacao_cliente'
   | 'aprovado'
+  | 'ajustes'
 
 export type KanbanStage = RedatorStage | FilmmakerStage | EditorStage
 
@@ -104,6 +109,7 @@ export interface KanbanCard {
   sla_status: SlaStatus
   is_blocked: boolean
   block_reason: string | null
+  stage_entered_at: string
   created_at: string
   updated_at: string
 }
