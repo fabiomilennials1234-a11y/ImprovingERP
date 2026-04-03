@@ -181,12 +181,13 @@ describe('deriveDashboardMetrics', () => {
 
     const result = deriveDashboardMetrics(cards, '30d', NOW)
 
-    const redatorBreakdown = result.pipelineBreakdown.find((p) => p.pipeline === 'redator')!
-    expect(redatorBreakdown.total).toBe(4)
-    expect(redatorBreakdown.label).toBe('Redator')
+    const redatorBreakdown = result.pipelineBreakdown.find((p) => p.pipeline === 'redator')
+    expect(redatorBreakdown).toBeDefined()
+    expect(redatorBreakdown?.total).toBe(4)
+    expect(redatorBreakdown?.label).toBe('Redator')
 
     // Stages should be in config order: backlog, a_fazer, fazendo, feito, aprovacao_gestor, aprovacao_cliente, ajustes
-    const stageKeys = redatorBreakdown.stages.map((s) => s.key)
+    const stageKeys = redatorBreakdown?.stages.map((s) => s.key)
     expect(stageKeys).toEqual([
       'backlog',
       'a_fazer',
@@ -198,25 +199,25 @@ describe('deriveDashboardMetrics', () => {
     ])
 
     // Verify specific stage counts
-    const backlog = redatorBreakdown.stages.find((s) => s.key === 'backlog')!
-    expect(backlog.count).toBe(1)
-    expect(backlog.slaOk).toBe(1)
-    expect(backlog.slaAtRisk).toBe(0)
-    expect(backlog.slaOverdue).toBe(0)
+    const backlog = redatorBreakdown?.stages.find((s) => s.key === 'backlog')
+    expect(backlog?.count).toBe(1)
+    expect(backlog?.slaOk).toBe(1)
+    expect(backlog?.slaAtRisk).toBe(0)
+    expect(backlog?.slaOverdue).toBe(0)
 
-    const fazendo = redatorBreakdown.stages.find((s) => s.key === 'fazendo')!
-    expect(fazendo.count).toBe(2)
-    expect(fazendo.slaOk).toBe(0)
-    expect(fazendo.slaAtRisk).toBe(1)
-    expect(fazendo.slaOverdue).toBe(1)
+    const fazendo = redatorBreakdown?.stages.find((s) => s.key === 'fazendo')
+    expect(fazendo?.count).toBe(2)
+    expect(fazendo?.slaOk).toBe(0)
+    expect(fazendo?.slaAtRisk).toBe(1)
+    expect(fazendo?.slaOverdue).toBe(1)
 
-    const ajustes = redatorBreakdown.stages.find((s) => s.key === 'ajustes')!
-    expect(ajustes.count).toBe(1)
-    expect(ajustes.slaOk).toBe(1)
+    const ajustes = redatorBreakdown?.stages.find((s) => s.key === 'ajustes')
+    expect(ajustes?.count).toBe(1)
+    expect(ajustes?.slaOk).toBe(1)
 
     // Empty stages still appear
-    const aFazer = redatorBreakdown.stages.find((s) => s.key === 'a_fazer')!
-    expect(aFazer.count).toBe(0)
+    const aFazer = redatorBreakdown?.stages.find((s) => s.key === 'a_fazer')
+    expect(aFazer?.count).toBe(0)
   })
 
   it('filters and sorts urgent cards with overdue first', () => {
@@ -261,11 +262,11 @@ describe('deriveDashboardMetrics', () => {
     // 'ok' card should be excluded
     expect(result.urgentCards.find((c) => c.id === 'ok-1')).toBeUndefined()
     // Overdue cards should come first
-    expect(result.urgentCards[0]!.sla_status).toBe('overdue')
-    expect(result.urgentCards[1]!.sla_status).toBe('overdue')
+    expect(result.urgentCards[0]?.sla_status).toBe('overdue')
+    expect(result.urgentCards[1]?.sla_status).toBe('overdue')
     // Then at_risk
-    expect(result.urgentCards[2]!.sla_status).toBe('at_risk')
-    expect(result.urgentCards[3]!.sla_status).toBe('at_risk')
+    expect(result.urgentCards[2]?.sla_status).toBe('at_risk')
+    expect(result.urgentCards[3]?.sla_status).toBe('at_risk')
   })
 
   it('handles all three period values correctly', () => {
@@ -314,14 +315,14 @@ describe('deriveDashboardMetrics', () => {
     const pipelines = result.pipelineBreakdown.map((p) => p.pipeline)
     expect(pipelines).toEqual(['redator', 'filmmaker', 'editor'])
 
-    const filmmakerBreakdown = result.pipelineBreakdown.find((p) => p.pipeline === 'filmmaker')!
-    expect(filmmakerBreakdown.total).toBe(1)
+    const filmmakerBreakdown = result.pipelineBreakdown.find((p) => p.pipeline === 'filmmaker')
+    expect(filmmakerBreakdown?.total).toBe(1)
 
-    const redatorBreakdown = result.pipelineBreakdown.find((p) => p.pipeline === 'redator')!
-    expect(redatorBreakdown.total).toBe(0)
+    const redatorBreakdown = result.pipelineBreakdown.find((p) => p.pipeline === 'redator')
+    expect(redatorBreakdown?.total).toBe(0)
     // Even empty pipelines have stages
-    expect(redatorBreakdown.stages.length).toBeGreaterThan(0)
-    expect(redatorBreakdown.stages.every((s) => s.count === 0)).toBe(true)
+    expect(redatorBreakdown?.stages.length).toBeGreaterThan(0)
+    expect(redatorBreakdown?.stages.every((s) => s.count === 0)).toBe(true)
   })
 
   it('correctly handles cards completed exactly at the period boundary', () => {
