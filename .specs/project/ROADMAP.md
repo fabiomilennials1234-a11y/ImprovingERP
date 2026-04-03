@@ -54,12 +54,14 @@
 
 ### Features
 
-**Agenda (Filmmaker Calendar)** - PLANNED
+**Agenda (Filmmaker Calendar)** - COMPLETE
 
-- Calendario mensal/semanal/diario com FullCalendar
-- Captacoes como eventos (data, local, status)
-- Reagendamento com limite de MAX_RESCHEDULES
-- Filtro por filmmaker / por cliente
+- Calendario mes/semana/dia com FullCalendar (dark theme custom)
+- Captacoes como eventos com status colors e custom rendering
+- Agendamento a partir do card no pipeline (marcando_captacao → captacao_marcada)
+- Reagendamento com justificativa obrigatoria e limite MAX_RESCHEDULES (2)
+- Admin ve todas as captacoes com filtro por filmmaker
+- CaptacaoPopover com detalhes e RescheduleDialog
 
 **Notifications** - PLANNED
 
