@@ -1,9 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { LogIn, AlertCircle } from 'lucide-react'
-import { isSupabaseConfigured } from '@/shared/lib/supabase'
-import type { User } from '@/shared/types'
-import { useAuthStore } from './store'
+import { supabase, isSupabaseConfigured } from '@/shared/lib/supabase'
 import { useCurrentUser } from './hooks'
 
 export function LoginPage() {
@@ -24,70 +22,15 @@ export function LoginPage() {
     setLoading(true)
 
     try {
-      const url = import.meta.env.VITE_SUPABASE_URL
-      const apikey = import.meta.env.VITE_SUPABASE_ANON_KEY
+      const result = await supabase.auth.signInWithPassword({ email, password })
 
-      // 1. Sign in directly via REST to get access token
-      const authRes = await fetch(
-        `${url}/auth/v1/token?grant_type=password`,
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            apikey,
-          },
-          body: JSON.stringify({ email, password }),
-        },
-      )
-
-      const authData = (await authRes.json()) as {
-        access_token?: string
-        user?: { id: string }
-        error_description?: string
-      }
-
-      if (!authRes.ok || !authData.access_token) {
-        setError(authData.error_description ?? 'Erro ao fazer login')
-        setLoading(false)
+      if (result.error) {
+        setError(result.error.message)
         return
       }
-
-      // 2. Fetch profile using the new token
-      const profileRes = await fetch(
-        `${url}/rest/v1/users?select=*&id=eq.${authData.user?.id}`,
-        {
-          headers: {
-            apikey,
-            Authorization: `Bearer ${authData.access_token}`,
-          },
-        },
-      )
-
-      const profiles = (await profileRes.json()) as User[]
-      const profile = profiles[0]
-
-      if (!profile) {
-        setError('Perfil de usuário não encontrado.')
-        setLoading(false)
-        return
-      }
-
-      // 3. Set Supabase client session (so onAuthStateChange picks it up)
-      const { supabase } = await import('@/shared/lib/supabase')
-      const tokenData = authData as Record<string, string>
-      await supabase.auth.setSession({
-        access_token: tokenData.access_token ?? '',
-        refresh_token: tokenData.refresh_token ?? '',
-      })
-
-      // 4. Set store and navigate
-      const store = useAuthStore.getState()
-      store.setUser(profile)
-      store.setLoading(false)
-
-      void navigate({ to: '/' })
     } catch {
-      setError('Erro de conexão. Tente novamente.')
+      setError('Erro de conexao. Tente novamente.')
+    } finally {
       setLoading(false)
     }
   }
