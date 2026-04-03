@@ -141,13 +141,6 @@ const financialRoute = createRoute({
   ),
 })
 
-// ── Notifications ──
-const notificationsRoute = createRoute({
-  getParentRoute: () => appLayoutRoute,
-  path: '/notifications',
-  component: () => <PageShell title="Notificações" />,
-})
-
 // ── Route tree ──
 const routeTree = rootRoute.addChildren([
   authLayoutRoute.addChildren([loginRoute]),
@@ -161,7 +154,6 @@ const routeTree = rootRoute.addChildren([
     portalRoute,
     warningsRoute,
     financialRoute,
-    notificationsRoute,
   ]),
 ])
 

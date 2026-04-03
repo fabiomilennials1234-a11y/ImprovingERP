@@ -1,11 +1,9 @@
 import { Outlet } from '@tanstack/react-router'
-import {
-  LogOut,
-  Bell,
-} from 'lucide-react'
+import { LogOut } from 'lucide-react'
 import { ROLE_LABELS } from '@/shared/lib/constants'
 import { useCurrentUser, signOut } from '@/features/auth/hooks'
 import { SidebarNav } from '@/shared/components/ui/sidebar-nav'
+import { NotificationBell } from '@/features/notifications/components/notification-bell'
 
 export function AppLayout() {
   const user = useCurrentUser()
@@ -66,15 +64,6 @@ export function AppLayout() {
         </div>
       </main>
     </div>
-  )
-}
-
-function NotificationBell() {
-  return (
-    <button className="text-foreground-muted hover:text-foreground relative rounded-md p-2 transition">
-      <Bell size={18} />
-      {/* Unread dot — will be wired to real data */}
-    </button>
   )
 }
 
