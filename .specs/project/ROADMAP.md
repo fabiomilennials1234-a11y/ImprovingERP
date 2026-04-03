@@ -72,12 +72,13 @@
 - Database triggers para geracao automatica server-side
 - Type-specific icons e colors
 
-**Warnings (Advertencias)** - PLANNED
+**Warnings (Advertencias)** - COMPLETE
 
-- Admin emite advertencias para colaboradores (1a, 2a, 3a)
-- Colaborador visualiza e "acusa recebimento"
-- Badge no header com contagem
-- Historico de advertencias
+- Admin emite advertencias do perfil do colaborador com auto-level (1a→2a→3a)
+- Colaborador ve historico em /warnings e confirma recebimento
+- WarningBadge no header com contagem de pendentes (staff only)
+- IssueWarningDialog com nivel auto-calculado e limite de 3
+- Notificacao automatica ao colaborador
 
 ---
 
