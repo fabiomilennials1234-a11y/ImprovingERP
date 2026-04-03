@@ -4,6 +4,7 @@ import { ROLE_LABELS } from '@/shared/lib/constants'
 import { useCurrentUser, signOut } from '@/features/auth/hooks'
 import { SidebarNav } from '@/shared/components/ui/sidebar-nav'
 import { NotificationBell } from '@/features/notifications/components/notification-bell'
+import { WarningBadge } from '@/features/warnings/components/warning-badge'
 
 export function AppLayout() {
   const user = useCurrentUser()
@@ -52,9 +53,7 @@ export function AppLayout() {
       <main className="flex flex-1 flex-col overflow-hidden">
         {/* Top bar */}
         <header className="border-border flex h-14 shrink-0 items-center justify-end gap-3 border-b px-6">
-          {user && user.role !== 'cliente' && (
-            <WarningBadge />
-          )}
+          <WarningBadge />
           <NotificationBell />
         </header>
 
@@ -65,9 +64,4 @@ export function AppLayout() {
       </main>
     </div>
   )
-}
-
-function WarningBadge() {
-  // TODO: wire to real warnings query
-  return null
 }

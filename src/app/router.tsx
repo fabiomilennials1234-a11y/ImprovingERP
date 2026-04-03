@@ -15,6 +15,7 @@ import { FilmmakerPage } from '@/features/pipelines/filmmaker/filmmaker-page'
 import { EditorPage } from '@/features/pipelines/editor/editor-page'
 import { DashboardPage } from '@/features/dashboard/dashboard-page'
 import { AgendaPage } from '@/features/agenda/agenda-page'
+import { WarningsPage } from '@/features/warnings/warnings-page'
 
 // ── Root ──
 const rootRoute = createRootRoute()
@@ -124,8 +125,8 @@ const warningsRoute = createRoute({
   getParentRoute: () => appLayoutRoute,
   path: '/warnings',
   component: () => (
-    <RequireAuth roles={['admin']}>
-      <PageShell title="Advertências" />
+    <RequireAuth roles={['admin', 'redator', 'filmmaker', 'editor']}>
+      <WarningsPage />
     </RequireAuth>
   ),
 })
