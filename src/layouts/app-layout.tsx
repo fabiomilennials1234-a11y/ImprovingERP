@@ -2,7 +2,6 @@ import { Outlet } from '@tanstack/react-router'
 import {
   LogOut,
   Bell,
-  AlertTriangle,
 } from 'lucide-react'
 import { ROLE_LABELS } from '@/shared/lib/constants'
 import { useCurrentUser, signOut } from '@/features/auth/hooks'
@@ -80,14 +79,6 @@ function NotificationBell() {
 }
 
 function WarningBadge() {
-  // Placeholder — will query warnings count
-  const count = 0
-  if (count === 0) return null
-
-  return (
-    <div className="bg-danger-muted text-danger flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium">
-      <AlertTriangle size={14} />
-      {count} advertência{count > 1 ? 's' : ''}
-    </div>
-  )
+  // TODO: wire to real warnings query
+  return null
 }

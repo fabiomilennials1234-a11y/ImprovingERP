@@ -30,6 +30,7 @@ const loginRoute = createRoute({
   component: LoginPage,
   beforeLoad: () => {
     const { user } = useAuthStore.getState()
+    // eslint-disable-next-line @typescript-eslint/only-throw-error -- TanStack Router API requires throwing redirect objects
     if (user) throw redirect({ to: '/' })
   },
 })

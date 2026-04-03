@@ -1,4 +1,5 @@
-import { Navigate } from '@tanstack/react-router'
+import { useEffect } from 'react'
+import { useNavigate } from '@tanstack/react-router'
 import type { UserRole } from '@/shared/types'
 import { useCurrentUser, useIsLoading } from './hooks'
 
@@ -10,17 +11,26 @@ interface RequireAuthProps {
 export function RequireAuth({ children, roles }: RequireAuthProps) {
   const user = useCurrentUser()
   const isLoading = useIsLoading()
+  const navigate = useNavigate()
+
+  useEffect(() => {
+    if (isLoading) return
+
+    if (!user) {
+      void navigate({ to: '/login' })
+    }
+  }, [isLoading, user, navigate])
 
   if (isLoading) {
     return (
       <div className="flex min-h-screen items-center justify-center">
-        <div className="bg-accent h-6 w-6 animate-spin rounded-full border-2 border-current border-t-transparent" />
+        <div className="border-accent h-6 w-6 animate-spin rounded-full border-2 border-t-transparent" />
       </div>
     )
   }
 
   if (!user) {
-    return <Navigate to="/login" />
+    return null
   }
 
   if (roles && !roles.includes(user.role)) {
@@ -29,7 +39,6 @@ export function RequireAuth({ children, roles }: RequireAuthProps) {
         <p className="text-foreground-muted text-sm">
           Você não tem permissão para acessar esta página.
         </p>
-        <Navigate to="/" />
       </div>
     )
   }

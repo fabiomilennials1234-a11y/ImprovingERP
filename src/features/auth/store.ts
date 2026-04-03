@@ -16,8 +16,8 @@ export const useAuthStore = create<AuthState>((set) => ({
   session: null,
   user: null,
   isLoading: true,
-  setSession: (session) => set({ session }),
-  setUser: (user) => set({ user }),
-  setLoading: (isLoading) => set({ isLoading }),
-  reset: () => set({ session: null, user: null, isLoading: false }),
+  setSession: (session) => { set({ session }) },
+  setUser: (user) => { set({ user }) },
+  setLoading: (isLoading) => { set({ isLoading }) },
+  reset: () => { set({ session: null, user: null, isLoading: false }) },
 }))
