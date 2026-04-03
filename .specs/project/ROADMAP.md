@@ -63,13 +63,14 @@
 - Admin ve todas as captacoes com filtro por filmmaker
 - CaptacaoPopover com detalhes e RescheduleDialog
 
-**Notifications** - PLANNED
+**Notifications** - COMPLETE
 
-- Lista de notificacoes in-app
-- Badge de unread no header
-- Mark as read individual e bulk
-- Realtime via Supabase subscription
-- Tipos: SLA at risk, SLA overdue, approval pending, card moved, captacao reminder
+- NotificationBell com unread badge + Radix Popover dropdown
+- 7 tipos: SLA at-risk/overdue, approval pending/approved/rejected, card moved, captacao reminder
+- Mark as read individual + bulk "Marcar todas como lidas"
+- Realtime via Supabase subscription (live unread count)
+- Database triggers para geracao automatica server-side
+- Type-specific icons e colors
 
 **Warnings (Advertencias)** - PLANNED
 
