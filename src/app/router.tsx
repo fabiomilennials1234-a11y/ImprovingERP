@@ -13,6 +13,7 @@ import { ClientsPage } from '@/features/clients/clients-page'
 import { RedatorPage } from '@/features/pipelines/redator/redator-page'
 import { FilmmakerPage } from '@/features/pipelines/filmmaker/filmmaker-page'
 import { EditorPage } from '@/features/pipelines/editor/editor-page'
+import { DashboardPage } from '@/features/dashboard/dashboard-page'
 
 // ── Root ──
 const rootRoute = createRootRoute()
@@ -50,7 +51,7 @@ const appLayoutRoute = createRoute({
 const dashboardRoute = createRoute({
   getParentRoute: () => appLayoutRoute,
   path: '/',
-  component: () => <PageShell title="Dashboard" />,
+  component: DashboardPage,
 })
 
 // ── Pipelines ──
