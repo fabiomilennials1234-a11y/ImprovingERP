@@ -38,13 +38,13 @@
 - Painel de onboarding (meeting + doc)
 - Ativacao de pipeline a partir do cliente
 
-**Dashboard Admin** - PLANNED
+**Dashboard Admin** - COMPLETE
 
-- Overview de todas as pipelines (cards por stage)
-- Metricas de SLA compliance
-- Throughput (cards completados por periodo)
-- Gargalos (stages com mais cards acumulados)
-- Cards em risco / atrasados
+- 4 KPI stat cards (total, SLA ok, at-risk, overdue)
+- Throughput + SLA compliance metrics with period selector (7d/30d/90d)
+- Pipeline breakdown bars (horizontal stacked, SLA-colored)
+- Urgent cards list with CardDetailSheet drill-down
+- Realtime updates via Supabase subscription
 
 ---
 
