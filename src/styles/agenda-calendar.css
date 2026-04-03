@@ -1,0 +1,276 @@
+/*
+ * FullCalendar Dark Theme Overrides
+ * Maps FullCalendar's default styles to the design system tokens.
+ * Only color/border/background — layout is left to FullCalendar.
+ */
+
+/* ── Root & scrollgrid ── */
+.fc {
+  --fc-border-color: var(--color-border-subtle);
+  --fc-page-bg-color: var(--color-surface);
+  --fc-neutral-bg-color: var(--color-surface-raised);
+  --fc-today-bg-color: var(--color-accent-muted);
+  --fc-event-bg-color: var(--color-accent);
+  --fc-event-border-color: transparent;
+  --fc-event-text-color: var(--color-background);
+  --fc-now-indicator-color: var(--color-accent);
+  --fc-list-event-hover-bg-color: var(--color-surface-raised);
+  --fc-highlight-color: var(--color-accent-muted);
+  --fc-non-business-color: oklch(0.13 0.005 285 / 0.5);
+  --fc-neutral-text-color: var(--color-foreground-muted);
+  --fc-small-font-size: 0.8125rem;
+}
+
+/* ── Theme-standard borders ── */
+.fc-theme-standard td,
+.fc-theme-standard th {
+  border-color: var(--color-border-subtle);
+}
+
+.fc-theme-standard .fc-scrollgrid {
+  border-color: var(--color-border);
+}
+
+/* ── Column headers ── */
+.fc .fc-col-header-cell {
+  background-color: var(--color-surface);
+  border-bottom-color: var(--color-border);
+}
+
+.fc .fc-col-header-cell-cushion {
+  color: var(--color-foreground-muted);
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.625rem 0;
+}
+
+/* ── Day cells ── */
+.fc .fc-daygrid-day {
+  background-color: var(--color-surface);
+}
+
+.fc .fc-daygrid-day-number {
+  color: var(--color-foreground-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  padding: 0.5rem;
+}
+
+.fc .fc-day-today .fc-daygrid-day-number {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+/* ── Day-of-week cells in other months ── */
+.fc .fc-day-other .fc-daygrid-day-number {
+  color: var(--color-foreground-subtle);
+}
+
+.fc .fc-day-other {
+  background-color: var(--color-background);
+}
+
+/* ── Toolbar ── */
+.fc .fc-toolbar {
+  gap: 0.75rem;
+}
+
+.fc .fc-toolbar-title {
+  color: var(--color-foreground);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* ── Toolbar buttons ── */
+.fc .fc-button {
+  background-color: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  color: var(--color-foreground-muted);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--radius-md);
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  text-transform: capitalize;
+  box-shadow: none;
+}
+
+.fc .fc-button:hover {
+  background-color: var(--color-border);
+  border-color: var(--color-border);
+  color: var(--color-foreground);
+}
+
+.fc .fc-button:focus {
+  box-shadow: 0 0 0 2px var(--color-accent-muted);
+  outline: none;
+}
+
+.fc .fc-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.fc .fc-button-primary {
+  background-color: var(--color-surface-raised);
+  border-color: var(--color-border);
+  color: var(--color-foreground-muted);
+}
+
+.fc .fc-button-primary:not(:disabled):active,
+.fc .fc-button-primary:not(:disabled).fc-button-active {
+  background-color: var(--color-accent-muted);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.fc .fc-button-primary:not(:disabled):hover {
+  background-color: var(--color-border);
+  border-color: var(--color-border);
+  color: var(--color-foreground);
+}
+
+/* Button group — collapsed border-radius */
+.fc .fc-button-group > .fc-button {
+  border-radius: 0;
+}
+
+.fc .fc-button-group > .fc-button:first-child {
+  border-top-left-radius: var(--radius-md);
+  border-bottom-left-radius: var(--radius-md);
+}
+
+.fc .fc-button-group > .fc-button:last-child {
+  border-top-right-radius: var(--radius-md);
+  border-bottom-right-radius: var(--radius-md);
+}
+
+/* ── Events (default style — status colors applied via FullCalendar props) ── */
+.fc .fc-event {
+  border-radius: var(--radius-sm);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: opacity 150ms ease;
+}
+
+.fc .fc-event:hover {
+  opacity: 0.85;
+}
+
+.fc .fc-daygrid-event {
+  padding: 0.125rem 0.375rem;
+}
+
+.fc .fc-daygrid-dot-event .fc-event-title {
+  color: var(--color-foreground);
+  font-weight: 500;
+}
+
+.fc .fc-daygrid-dot-event:hover {
+  background-color: var(--color-surface-raised);
+}
+
+.fc .fc-timegrid-event {
+  border-radius: var(--radius-sm);
+  padding: 0.25rem 0.375rem;
+}
+
+.fc .fc-timegrid-event .fc-event-main {
+  padding: 0.125rem 0;
+}
+
+/* ── Time grid slots ── */
+.fc .fc-timegrid-slot {
+  border-color: var(--color-border-subtle);
+}
+
+.fc .fc-timegrid-slot-label-cushion {
+  color: var(--color-foreground-subtle);
+  font-size: 0.75rem;
+}
+
+.fc .fc-timegrid-axis-cushion {
+  color: var(--color-foreground-subtle);
+  font-size: 0.75rem;
+}
+
+/* ── Now indicator ── */
+.fc .fc-timegrid-now-indicator-line {
+  border-color: var(--color-accent);
+  border-width: 2px;
+}
+
+.fc .fc-timegrid-now-indicator-arrow {
+  border-color: var(--color-accent);
+}
+
+/* ── More-events popover ── */
+.fc .fc-popover {
+  background-color: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.fc .fc-popover-header {
+  background-color: var(--color-surface);
+  color: var(--color-foreground-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.fc .fc-popover-body {
+  padding: 0.375rem;
+}
+
+/* ── "More" link ── */
+.fc .fc-daygrid-more-link {
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.fc .fc-daygrid-more-link:hover {
+  color: var(--color-accent-hover);
+}
+
+/* ── List view ── */
+.fc .fc-list {
+  border-color: var(--color-border);
+}
+
+.fc .fc-list-day-cushion {
+  background-color: var(--color-surface);
+  color: var(--color-foreground-muted);
+}
+
+.fc .fc-list-event td {
+  border-color: var(--color-border-subtle);
+}
+
+.fc .fc-list-event:hover td {
+  background-color: var(--color-surface-raised);
+}
+
+.fc .fc-list-event-title a {
+  color: var(--color-foreground);
+}
+
+.fc .fc-list-event-time {
+  color: var(--color-foreground-muted);
+}
+
+.fc .fc-list-empty-cushion {
+  color: var(--color-foreground-subtle);
+}
