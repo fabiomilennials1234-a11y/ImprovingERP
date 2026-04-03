@@ -14,6 +14,7 @@ import { RedatorPage } from '@/features/pipelines/redator/redator-page'
 import { FilmmakerPage } from '@/features/pipelines/filmmaker/filmmaker-page'
 import { EditorPage } from '@/features/pipelines/editor/editor-page'
 import { DashboardPage } from '@/features/dashboard/dashboard-page'
+import { AgendaPage } from '@/features/agenda/agenda-page'
 
 // ── Root ──
 const rootRoute = createRootRoute()
@@ -91,7 +92,7 @@ const agendaRoute = createRoute({
   path: '/agenda',
   component: () => (
     <RequireAuth roles={['admin', 'filmmaker']}>
-      <PageShell title="Agenda" />
+      <AgendaPage />
     </RequireAuth>
   ),
 })
