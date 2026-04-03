@@ -23,6 +23,7 @@ import { calcSlaProgress, calcSlaStatus, formatTimeRemaining } from '../lib/sla'
 import { useMoveCard } from '../hooks/use-move-card'
 import { useApproveCard, useRejectCard } from '../hooks/use-card-approval'
 import { useAutoTransition } from '../hooks/use-auto-transition'
+import { ScheduleCaptacaoSection } from '@/features/agenda/components/schedule-captacao-section'
 
 // ── Helpers ──
 
@@ -268,6 +269,11 @@ function DetailsTab({
             />
           </div>
         </div>
+      )}
+
+      {/* Schedule Captacao (filmmaker pipeline, marcando_captacao stage) */}
+      {pipeline === 'filmmaker' && card.stage === 'marcando_captacao' && (
+        <ScheduleCaptacaoSection cardId={card.id} />
       )}
     </div>
   )
