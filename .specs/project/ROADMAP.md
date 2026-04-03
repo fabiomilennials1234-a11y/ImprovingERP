@@ -1,0 +1,111 @@
+# Roadmap
+
+**Current Milestone:** M1 — Core Production Flow
+**Status:** In Progress
+
+---
+
+## M1 — Core Production Flow
+
+**Goal:** Fluxo completo de producao funcionando end-to-end: criar cliente, gerar cards, arrastar pelo pipeline, aprovar, transicionar entre pipelines.
+**Target:** Fluxo Redator -> Filmmaker -> Editor operacional com dados reais.
+
+### Features
+
+**Auth (login + roles + guards)** - COMPLETE
+
+- Login com email/password via Supabase Auth
+- Fetch de perfil com role da tabela users
+- RequireAuth guard por role no router
+- Zustand store para sessao
+
+**Kanban Pipelines (redator, filmmaker, editor)** - COMPLETE
+
+- Config-driven pipeline architecture
+- Drag-and-drop com dnd-kit
+- SLA tracking com barra visual e calculos puros
+- Aprovacoes inline (gestor + cliente)
+- Auto-transicao entre pipelines
+- Realtime via Supabase subscriptions
+- CardDetailSheet com tabs (detalhes, aprovacoes, atividade, justificativas)
+- CreateCardDialog para admin
+
+**Clients + Onboarding** - IN PROGRESS
+
+- CRUD de clientes
+- Card de cliente com status de onboarding
+- Dialog de criacao de cliente
+- Painel de onboarding (meeting + doc)
+- Ativacao de pipeline a partir do cliente
+
+**Dashboard Admin** - PLANNED
+
+- Overview de todas as pipelines (cards por stage)
+- Metricas de SLA compliance
+- Throughput (cards completados por periodo)
+- Gargalos (stages com mais cards acumulados)
+- Cards em risco / atrasados
+
+---
+
+## M2 — Operations + Communication
+
+**Goal:** Agenda, notificacoes e advertencias operacionais para o time funcionar no dia-a-dia.
+
+### Features
+
+**Agenda (Filmmaker Calendar)** - PLANNED
+
+- Calendario mensal/semanal/diario com FullCalendar
+- Captacoes como eventos (data, local, status)
+- Reagendamento com limite de MAX_RESCHEDULES
+- Filtro por filmmaker / por cliente
+
+**Notifications** - PLANNED
+
+- Lista de notificacoes in-app
+- Badge de unread no header
+- Mark as read individual e bulk
+- Realtime via Supabase subscription
+- Tipos: SLA at risk, SLA overdue, approval pending, card moved, captacao reminder
+
+**Warnings (Advertencias)** - PLANNED
+
+- Admin emite advertencias para colaboradores (1a, 2a, 3a)
+- Colaborador visualiza e "acusa recebimento"
+- Badge no header com contagem
+- Historico de advertencias
+
+---
+
+## M3 — Stakeholder Access
+
+**Goal:** Clientes e colaboradores acessam informacoes relevantes de forma autonoma.
+
+### Features
+
+**Client Portal** - PLANNED
+
+- Dashboard read-only para clientes
+- Status de todos os projetos do cliente
+- Historico de entregas e aprovacoes
+- Submissao de feedback (rating + texto + audio)
+
+**Financial Panel** - PLANNED
+
+- Colaborador ve seu extrato mensal
+- Base + bonus - penalidades = net total
+- Historico de meses anteriores
+- Admin gerencia registros financeiros
+
+---
+
+## Future Considerations
+
+- Integracao Google Drive (upload automatico de assets)
+- Integracao Slack/WhatsApp (notificacoes externas)
+- Relatorios PDF/Excel exportaveis
+- Multi-tenancy para multiplas produtoras
+- Mobile app nativo
+- Dashboard de clientes com analytics avancados
+- Template de projetos recorrentes (auto-criacao de cards)

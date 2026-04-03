@@ -1,0 +1,159 @@
+<h2>Layout do Kanban Board</h2>
+<p class="subtitle">Como as colunas e cards devem ser organizados no board</p>
+
+<div class="cards">
+  <!-- Option A: Horizontal scroll -->
+  <div class="card" data-choice="horizontal" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding: 20px; background: #1a1a1f;">
+      <div style="display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px;">
+        <!-- Backlog -->
+        <div style="min-width: 240px; background: #222228; border-radius: 10px; padding: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <span style="color: #a0a0b0; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Backlog</span>
+            <span style="background: #2a2a32; color: #707080; font-size: 10px; padding: 2px 6px; border-radius: 4px;">3</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div style="background: #2a2a32; border-radius: 8px; padding: 10px; border-left: 3px solid #22c55e;">
+              <div style="color: #e0e0e8; font-size: 12px; font-weight: 500;">Brand Video — Cliente X</div>
+              <div style="display: flex; justify-content: space-between; margin-top: 6px;">
+                <span style="color: #707080; font-size: 10px;">@maria</span>
+                <span style="color: #22c55e; font-size: 9px; background: rgba(34,197,94,0.15); padding: 1px 5px; border-radius: 3px;">SLA OK</span>
+              </div>
+            </div>
+            <div style="background: #2a2a32; border-radius: 8px; padding: 10px; border-left: 3px solid #eab308;">
+              <div style="color: #e0e0e8; font-size: 12px; font-weight: 500;">Reels Mensal — Cliente Y</div>
+              <div style="display: flex; justify-content: space-between; margin-top: 6px;">
+                <span style="color: #707080; font-size: 10px;">@joao</span>
+                <span style="color: #eab308; font-size: 9px; background: rgba(234,179,8,0.15); padding: 1px 5px; border-radius: 3px;">AT RISK</span>
+              </div>
+            </div>
+            <div style="background: #2a2a32; border-radius: 8px; padding: 10px; border-left: 3px solid #707080; opacity: 0.6;">
+              <div style="color: #e0e0e8; font-size: 12px; font-weight: 500;">Institucional — Cliente Z</div>
+              <div style="display: flex; justify-content: space-between; margin-top: 6px;">
+                <span style="color: #707080; font-size: 10px;">sem atribuir</span>
+                <span style="color: #707080; font-size: 9px;">&#128274; Bloqueado</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- A Fazer -->
+        <div style="min-width: 240px; background: #222228; border-radius: 10px; padding: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <span style="color: #a0a0b0; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">A Fazer</span>
+            <span style="background: #2a2a32; color: #707080; font-size: 10px; padding: 2px 6px; border-radius: 4px;">1</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div style="background: #2a2a32; border-radius: 8px; padding: 10px; border-left: 3px solid #22c55e;">
+              <div style="color: #e0e0e8; font-size: 12px; font-weight: 500;">Tutorial — Cliente W</div>
+              <div style="display: flex; justify-content: space-between; margin-top: 6px;">
+                <span style="color: #707080; font-size: 10px;">@ana</span>
+                <span style="color: #22c55e; font-size: 9px; background: rgba(34,197,94,0.15); padding: 1px 5px; border-radius: 3px;">SLA OK</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Fazendo -->
+        <div style="min-width: 240px; background: #222228; border-radius: 10px; padding: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <span style="color: #a0a0b0; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Fazendo</span>
+            <span style="background: #2a2a32; color: #707080; font-size: 10px; padding: 2px 6px; border-radius: 4px;">2</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div style="background: #2a2a32; border-radius: 8px; padding: 10px; border-left: 3px solid #ef4444;">
+              <div style="color: #e0e0e8; font-size: 12px; font-weight: 500;">Podcast Ep.12 — Cliente V</div>
+              <div style="display: flex; justify-content: space-between; margin-top: 6px;">
+                <span style="color: #707080; font-size: 10px;">@pedro</span>
+                <span style="color: #ef4444; font-size: 9px; background: rgba(239,68,68,0.15); padding: 1px 5px; border-radius: 3px;">OVERDUE</span>
+              </div>
+            </div>
+            <div style="background: #2a2a32; border-radius: 8px; padding: 10px; border-left: 3px solid #22c55e;">
+              <div style="color: #e0e0e8; font-size: 12px; font-weight: 500;">Case Study — Cliente U</div>
+              <div style="display: flex; justify-content: space-between; margin-top: 6px;">
+                <span style="color: #707080; font-size: 10px;">@maria</span>
+                <span style="color: #22c55e; font-size: 9px; background: rgba(34,197,94,0.15); padding: 1px 5px; border-radius: 3px;">SLA OK</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Feito (awaiting approval) -->
+        <div style="min-width: 240px; background: #222228; border-radius: 10px; padding: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <span style="color: #a0a0b0; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Feito</span>
+            <span style="background: #2a2a32; color: #707080; font-size: 10px; padding: 2px 6px; border-radius: 4px;">1</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div style="background: #2a2a32; border-radius: 8px; padding: 10px; border-left: 3px solid #a78bfa;">
+              <div style="color: #e0e0e8; font-size: 12px; font-weight: 500;">Vlog Semanal — Cliente T</div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px;">
+                <span style="color: #707080; font-size: 10px;">@joao</span>
+                <span style="color: #a78bfa; font-size: 9px; background: rgba(167,139,250,0.15); padding: 1px 5px; border-radius: 3px;">&#9202; Aguardando Gestor</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A — Scroll Horizontal</h3>
+      <p>Todas as colunas visíveis lado a lado com scroll horizontal. Estilo Linear/Trello. Cada coluna tem largura fixa (~260px). O board ocupa 100% da altura disponível.</p>
+    </div>
+  </div>
+
+  <!-- Option B: Collapsed columns with expand -->
+  <div class="card" data-choice="condensed" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding: 20px; background: #1a1a1f;">
+      <div style="display: flex; gap: 6px;">
+        <!-- Collapsed columns -->
+        <div style="width: 40px; background: #222228; border-radius: 10px; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer;">
+          <span style="writing-mode: vertical-lr; color: #a0a0b0; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Backlog</span>
+          <span style="background: #2a2a32; color: #707080; font-size: 9px; padding: 2px 5px; border-radius: 3px;">3</span>
+          <div style="width: 6px; height: 6px; border-radius: 50%; background: #22c55e; margin-top: 2px;"></div>
+          <div style="width: 6px; height: 6px; border-radius: 50%; background: #eab308;"></div>
+          <div style="width: 6px; height: 6px; border-radius: 50%; background: #707080;"></div>
+        </div>
+        <div style="width: 40px; background: #222228; border-radius: 10px; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 6px;">
+          <span style="writing-mode: vertical-lr; color: #a0a0b0; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">A Fazer</span>
+          <span style="background: #2a2a32; color: #707080; font-size: 9px; padding: 2px 5px; border-radius: 3px;">1</span>
+          <div style="width: 6px; height: 6px; border-radius: 50%; background: #22c55e;"></div>
+        </div>
+        <!-- Expanded column -->
+        <div style="flex: 1; min-width: 260px; background: #222228; border-radius: 10px; padding: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <span style="color: #a0a0b0; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Fazendo</span>
+            <span style="background: #2a2a32; color: #707080; font-size: 10px; padding: 2px 6px; border-radius: 4px;">2</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div style="background: #2a2a32; border-radius: 8px; padding: 10px; border-left: 3px solid #ef4444;">
+              <div style="color: #e0e0e8; font-size: 12px; font-weight: 500;">Podcast Ep.12 — Cliente V</div>
+              <div style="display: flex; justify-content: space-between; margin-top: 6px;">
+                <span style="color: #707080; font-size: 10px;">@pedro</span>
+                <span style="color: #ef4444; font-size: 9px; background: rgba(239,68,68,0.15); padding: 1px 5px; border-radius: 3px;">OVERDUE</span>
+              </div>
+            </div>
+            <div style="background: #2a2a32; border-radius: 8px; padding: 10px; border-left: 3px solid #22c55e;">
+              <div style="color: #e0e0e8; font-size: 12px; font-weight: 500;">Case Study — Cliente U</div>
+              <div style="display: flex; justify-content: space-between; margin-top: 6px;">
+                <span style="color: #707080; font-size: 10px;">@maria</span>
+                <span style="color: #22c55e; font-size: 9px; background: rgba(34,197,94,0.15); padding: 1px 5px; border-radius: 3px;">SLA OK</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- More collapsed -->
+        <div style="width: 40px; background: #222228; border-radius: 10px; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 6px;">
+          <span style="writing-mode: vertical-lr; color: #a0a0b0; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Feito</span>
+          <span style="background: #2a2a32; color: #707080; font-size: 9px; padding: 2px 5px; border-radius: 3px;">1</span>
+          <div style="width: 6px; height: 6px; border-radius: 50%; background: #a78bfa;"></div>
+        </div>
+        <div style="width: 40px; background: #222228; border-radius: 10px; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 6px;">
+          <span style="writing-mode: vertical-lr; color: #a0a0b0; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Ajustes</span>
+          <span style="background: #2a2a32; color: #707080; font-size: 9px; padding: 2px 5px; border-radius: 3px;">0</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B — Colunas Colapsáveis</h3>
+      <p>Colunas podem ser colapsadas pra ocupar menos espaço. Mostra dots coloridos (SLA) como resumo. Clica pra expandir. Bom pra pipelines com muitos stages (filmmaker tem 8).</p>
+    </div>
+  </div>
+</div>

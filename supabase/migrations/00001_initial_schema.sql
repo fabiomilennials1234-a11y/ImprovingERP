@@ -12,28 +12,6 @@ create type captacao_status as enum ('confirmed', 'rescheduled', 'cancelled');
 create type warning_level as enum ('first', 'second', 'third');
 create type project_status as enum ('active', 'completed', 'cancelled');
 
--- ── Helper functions ──
-
-create or replace function public.app_user_role()
-returns user_role
-language sql
-stable
-security definer
-set search_path = ''
-as $$
-  select role from public.users where id = auth.uid()
-$$;
-
-create or replace function public.is_admin()
-returns boolean
-language sql
-stable
-security definer
-set search_path = ''
-as $$
-  select public.app_user_role() = 'admin'
-$$;
-
 -- ── Updated-at trigger function ──
 
 create or replace function public.set_updated_at()
@@ -66,6 +44,28 @@ create table public.users (
 create trigger users_updated_at
   before update on public.users
   for each row execute function public.set_updated_at();
+
+-- ── Helper functions (depend on users table) ──
+
+create or replace function public.app_user_role()
+returns user_role
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select role from public.users where id = auth.uid()
+$$;
+
+create or replace function public.is_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select public.app_user_role() = 'admin'
+$$;
 
 -- ── Clients ──
 

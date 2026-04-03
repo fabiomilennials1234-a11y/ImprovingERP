@@ -7,11 +7,15 @@ dist-ssr
 .env.local
 *.local
 
-# Editor
+# Editor / AI tools
 .vscode/*
 !.vscode/extensions.json
 .idea
 *.sw?
+.agents/
+.cursor/
+.windsurf/
+.claude/
 
 # OS
 .DS_Store
