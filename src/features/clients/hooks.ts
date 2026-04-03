@@ -24,14 +24,14 @@ export function useCreateClient() {
 
   return useMutation({
     mutationFn: async (input: ClientInsert) => {
-      const { data, error } = await supabase
+      const result = await supabase
         .from('clients')
         .insert(input)
         .select()
         .single()
 
-      if (error) throw error
-      return data as Client
+      if (result.error) throw result.error
+      return result.data as Client
     },
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: CLIENTS_KEY })
@@ -47,15 +47,15 @@ export function useUpdateClient() {
       id,
       ...update
     }: ClientUpdate & { id: string }) => {
-      const { data, error } = await supabase
+      const result = await supabase
         .from('clients')
         .update(update)
         .eq('id', id)
         .select()
         .single()
 
-      if (error) throw error
-      return data as Client
+      if (result.error) throw result.error
+      return result.data as Client
     },
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: CLIENTS_KEY })
@@ -69,7 +69,7 @@ export function useActivateClientPipeline() {
   return useMutation({
     mutationFn: async (client: Client) => {
       // 1. Create project
-      const { data: project, error: projectError } = await supabase
+      const projectResult = await supabase
         .from('projects')
         .insert({
           client_id: client.id,
@@ -82,10 +82,11 @@ export function useActivateClientPipeline() {
         .select()
         .single()
 
-      if (projectError) throw projectError
+      if (projectResult.error) throw projectResult.error
+      const project = projectResult.data as { id: string }
 
       // 2. Create kanban card in redator backlog
-      const { error: cardError } = await supabase
+      const cardResult = await supabase
         .from('kanban_cards')
         .insert({
           project_id: project.id,
@@ -97,7 +98,7 @@ export function useActivateClientPipeline() {
           stage_entered_at: new Date().toISOString(),
         })
 
-      if (cardError) throw cardError
+      if (cardResult.error) throw cardResult.error
 
       return project
     },
