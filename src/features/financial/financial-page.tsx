@@ -1,166 +1,173 @@
 import { useState } from 'react'
-import { Loader2, Plus, Wallet } from 'lucide-react'
+import { format, addMonths, subMonths } from 'date-fns'
+import { ptBR } from 'date-fns/locale'
+import { ChevronLeft, ChevronRight, Loader2, DollarSign } from 'lucide-react'
 import { toast } from 'sonner'
+import { useFinancialSummary, useToggleFixedExpense, useSetRevenueOverride, useDeletePontualEntry } from './hooks'
+import { MonthlySummaryCard } from './components/monthly-summary-card'
+import { RevenueSection } from './components/revenue-section'
+import { FixedExpensesSection } from './components/fixed-expenses-section'
+import { PontualEntriesSection } from './components/pontual-entries-section'
+import { FixedExpenseDialog } from './components/fixed-expense-dialog'
+import { PontualEntryDialog } from './components/pontual-entry-dialog'
 
-import { useCurrentUser, useHasRole } from '@/features/auth/hooks'
-import { useFinancialRecords, useUpdateRecord } from './hooks'
-import { FinancialRecordCard } from './components/financial-record-card'
-import { CreateEditRecordDialog } from './components/create-edit-record-dialog'
-import { CollaboratorSelector } from './components/collaborator-selector'
-import type { FinancialRecord } from '@/shared/types'
+function getMonthStart(date: Date): string {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-01`
+}
 
 export function FinancialPage() {
-  const user = useCurrentUser()
-  const isAdmin = useHasRole('admin')
+  const [currentDate, setCurrentDate] = useState(() => {
+    const now = new Date()
+    return new Date(now.getFullYear(), now.getMonth(), 1)
+  })
+  const [expanded, setExpanded] = useState(true)
 
-  const [selectedUserId, setSelectedUserId] = useState<string | null>(null)
-  const [editingRecord, setEditingRecord] = useState<FinancialRecord | null>(
-    null,
-  )
-  const [isCreateOpen, setIsCreateOpen] = useState(false)
+  const month = getMonthStart(currentDate)
+  const { summary, isLoading, error } = useFinancialSummary(month)
 
-  const effectiveUserId = isAdmin ? selectedUserId : (user?.id ?? null)
+  const toggleFixedExpense = useToggleFixedExpense()
+  const setRevenueOverride = useSetRevenueOverride()
+  const deletePontualEntry = useDeletePontualEntry()
 
-  const {
-    data: records,
-    isLoading,
-    error,
-    refetch,
-  } = useFinancialRecords(effectiveUserId)
-  const updateRecord = useUpdateRecord()
+  function goToPrevMonth() {
+    setCurrentDate((d) => subMonths(d, 1))
+  }
 
-  function handleMarkPaid(record: FinancialRecord) {
-    updateRecord.mutate(
+  function goToNextMonth() {
+    setCurrentDate((d) => addMonths(d, 1))
+  }
+
+  function handleToggleActive(id: string, currentActive: boolean) {
+    toggleFixedExpense.mutate(
+      { id, currentActive },
       {
-        id: record.id,
-        payment_date: new Date().toISOString().split('T')[0],
-      },
-      {
-        onSuccess: () => {
-          toast.success('Registro marcado como pago')
-        },
-        onError: () => {
-          toast.error('Erro ao marcar como pago')
-        },
+        onError: () => { toast.error('Erro ao atualizar despesa fixa') },
       },
     )
   }
+
+  function handleOverride(clientId: string, value: number, notes: string) {
+    setRevenueOverride.mutate(
+      {
+        client_id: clientId,
+        month,
+        override_value: value,
+        notes: notes || null,
+      },
+      {
+        onSuccess: () => { toast.success('Valor ajustado') },
+        onError: () => { toast.error('Erro ao ajustar valor') },
+      },
+    )
+  }
+
+  function handleDeleteEntry(id: string) {
+    deletePontualEntry.mutate(id, {
+      onSuccess: () => { toast.success('Lançamento excluído') },
+      onError: () => { toast.error('Erro ao excluir lançamento') },
+    })
+  }
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center py-20">
+        <Loader2 size={24} className="text-foreground-subtle animate-spin" />
+      </div>
+    )
+  }
+
+  if (error) {
+    return (
+      <div className="text-danger py-10 text-center text-sm">
+        Erro ao carregar financeiro: {error.message}
+      </div>
+    )
+  }
+
+  const monthLabel = format(currentDate, "MMMM yyyy", { locale: ptBR })
+  const capitalizedMonth = monthLabel.charAt(0).toUpperCase() + monthLabel.slice(1)
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between">
-        <h1 className="text-foreground text-xl font-semibold tracking-tight">
-          Financeiro
-        </h1>
+        <div>
+          <h1 className="text-foreground text-xl font-semibold tracking-tight">
+            Financeiro
+          </h1>
+          <p className="text-foreground-muted mt-1 text-sm">
+            Controle de receitas e despesas da empresa
+          </p>
+        </div>
 
-        {isAdmin && effectiveUserId && (
-          <button
-            type="button"
-            onClick={() => {
-              setIsCreateOpen(true)
-            }}
-            className="bg-accent hover:bg-accent-hover flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium text-white transition"
-          >
-            <Plus size={16} />
-            Novo Registro
-          </button>
-        )}
+        <div className="flex items-center gap-2">
+          <FixedExpenseDialog />
+          <PontualEntryDialog />
+        </div>
       </div>
 
-      {/* Collaborator selector (admin only) */}
-      {isAdmin && (
-        <CollaboratorSelector
-          value={selectedUserId}
-          onChange={setSelectedUserId}
-        />
-      )}
+      {/* Month navigator */}
+      <div className="flex items-center justify-center gap-4">
+        <button
+          type="button"
+          onClick={goToPrevMonth}
+          className="text-foreground-muted hover:text-foreground hover:bg-surface-raised rounded-lg p-2 transition"
+        >
+          <ChevronLeft size={20} />
+        </button>
 
-      {/* Content */}
-      {!effectiveUserId ? (
-        <div className="flex flex-col items-center justify-center py-20">
-          <div className="bg-surface-raised mb-4 rounded-full p-4">
-            <Wallet size={28} className="text-foreground-subtle" />
-          </div>
-          <p className="text-foreground-muted text-sm font-medium">
-            {isAdmin
-              ? 'Selecione um colaborador para ver os registros'
-              : 'Nenhum usuário identificado'}
-          </p>
-        </div>
-      ) : isLoading ? (
-        <div className="flex items-center justify-center py-20">
-          <Loader2 size={24} className="text-foreground-subtle animate-spin" />
-        </div>
-      ) : error ? (
-        <div className="flex flex-col items-center gap-3 py-20">
-          <p className="text-danger text-sm">
-            Erro ao carregar registros: {error.message}
-          </p>
-          <button
-            type="button"
-            onClick={() => {
-              void refetch()
-            }}
-            className="text-foreground-muted hover:text-foreground text-sm underline transition"
-          >
-            Tentar novamente
-          </button>
-        </div>
-      ) : records && records.length > 0 ? (
-        <div className="space-y-3">
-          {records.map((record) => (
-            <FinancialRecordCard
-              key={record.id}
-              record={record}
-              isAdmin={isAdmin}
-              onEdit={
-                isAdmin
-                  ? () => {
-                      setEditingRecord(record)
-                    }
-                  : undefined
-              }
-              onMarkPaid={
-                isAdmin && record.payment_date === null
-                  ? () => {
-                      handleMarkPaid(record)
-                    }
-                  : undefined
-              }
-            />
-          ))}
-        </div>
+        <span className="text-foreground min-w-[180px] text-center text-base font-semibold">
+          {capitalizedMonth}
+        </span>
+
+        <button
+          type="button"
+          onClick={goToNextMonth}
+          className="text-foreground-muted hover:text-foreground hover:bg-surface-raised rounded-lg p-2 transition"
+        >
+          <ChevronRight size={20} />
+        </button>
+      </div>
+
+      {/* Summary */}
+      {summary ? (
+        <>
+          <MonthlySummaryCard
+            summary={summary}
+            expanded={expanded}
+            onToggle={() => { setExpanded((v) => !v) }}
+          />
+
+          {expanded && (
+            <div className="space-y-6">
+              <RevenueSection
+                clientRevenues={summary.clientRevenues}
+                pontualIncome={summary.pontualIncome}
+                month={month}
+                onOverride={handleOverride}
+              />
+
+              <FixedExpensesSection
+                expenses={summary.fixedExpenses}
+                onToggleActive={handleToggleActive}
+              />
+
+              <PontualEntriesSection
+                entries={summary.pontualEntries}
+                onDelete={handleDeleteEntry}
+              />
+            </div>
+          )}
+        </>
       ) : (
         <div className="flex flex-col items-center justify-center py-20">
           <div className="bg-surface-raised mb-4 rounded-full p-4">
-            <Wallet size={28} className="text-foreground-subtle" />
+            <DollarSign size={28} className="text-foreground-subtle" />
           </div>
           <p className="text-foreground-muted text-sm font-medium">
-            Nenhum registro financeiro
+            Nenhum dado financeiro disponível
           </p>
         </div>
-      )}
-
-      {/* Create / Edit dialog (admin only) */}
-      {isAdmin && effectiveUserId && (
-        <>
-          <CreateEditRecordDialog
-            userId={effectiveUserId}
-            open={isCreateOpen}
-            onOpenChange={setIsCreateOpen}
-          />
-          <CreateEditRecordDialog
-            userId={effectiveUserId}
-            record={editingRecord}
-            open={editingRecord !== null}
-            onOpenChange={(open) => {
-              if (!open) {
-                setEditingRecord(null)
-              }
-            }}
-          />
-        </>
       )}
     </div>
   )
