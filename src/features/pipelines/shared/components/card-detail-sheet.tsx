@@ -58,9 +58,9 @@ function SlaBadge({
   const remaining = formatTimeRemaining(stageEnteredAt, slaHours)
 
   const colorMap: Record<string, string> = {
-    ok: 'bg-emerald-500/15 text-emerald-400',
-    at_risk: 'bg-amber-500/15 text-amber-400',
-    overdue: 'bg-red-500/15 text-red-400',
+    ok: 'bg-success-muted text-success',
+    at_risk: 'bg-warning-muted text-warning',
+    overdue: 'bg-danger-muted text-danger',
   }
 
   return (
@@ -106,7 +106,7 @@ function BlockToggle({
       className={cn(
         'flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors',
         isBlocked
-          ? 'bg-red-500/15 text-red-400 hover:bg-red-500/25'
+          ? 'bg-danger-muted text-danger hover:bg-danger-muted/50'
           : 'bg-muted text-muted-foreground hover:bg-muted/80',
       )}
     >
@@ -260,10 +260,10 @@ function DetailsTab({
               className={cn(
                 'h-full rounded-full transition-all',
                 progress >= 1
-                  ? 'bg-red-500'
+                  ? 'bg-danger'
                   : progress >= 0.8
-                    ? 'bg-amber-500'
-                    : 'bg-emerald-500',
+                    ? 'bg-warning'
+                    : 'bg-success',
               )}
               style={{ width: `${clampedProgress * 100}%` }}
             />
@@ -385,7 +385,7 @@ function ApprovalsTab({
               type="button"
               onClick={handleApprove}
               disabled={isPending}
-              className="flex items-center gap-1.5 rounded-md bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-emerald-500 disabled:opacity-50"
+              className="flex items-center gap-1.5 rounded-md bg-success px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-success disabled:opacity-50"
             >
               {isPending ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -398,7 +398,7 @@ function ApprovalsTab({
               type="button"
               onClick={handleReject}
               disabled={isPending}
-              className="flex items-center gap-1.5 rounded-md bg-red-600 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-red-500 disabled:opacity-50"
+              className="flex items-center gap-1.5 rounded-md bg-danger px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-danger disabled:opacity-50"
             >
               {isPending ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -426,9 +426,9 @@ function ApprovalsTab({
                 className={cn(
                   'rounded-md border px-3 py-2',
                   approval.status === 'approved'
-                    ? 'border-emerald-500/30 bg-emerald-500/10'
+                    ? 'border-success/30 bg-success-muted'
                     : approval.status === 'rejected'
-                      ? 'border-red-500/30 bg-red-500/10'
+                      ? 'border-danger/30 bg-danger-muted'
                       : 'border-border bg-muted',
                 )}
               >
@@ -437,9 +437,9 @@ function ApprovalsTab({
                     className={cn(
                       'text-xs font-medium',
                       approval.status === 'approved'
-                        ? 'text-emerald-400'
+                        ? 'text-success'
                         : approval.status === 'rejected'
-                          ? 'text-red-400'
+                          ? 'text-danger'
                           : 'text-muted-foreground',
                     )}
                   >
@@ -639,7 +639,7 @@ export function CardDetailSheet({ card, pipeline, isAdmin, onClose }: CardDetail
                 slaHours={stageConfig?.slaHours ?? 0}
               />
               {card.is_blocked && (
-                <span className="rounded-md bg-red-500/15 px-2 py-0.5 text-xs font-medium text-red-400">
+                <span className="rounded-md bg-danger-muted px-2 py-0.5 text-xs font-medium text-danger">
                   Bloqueado
                 </span>
               )}

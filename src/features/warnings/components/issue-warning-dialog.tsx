@@ -90,7 +90,7 @@ export function IssueWarningDialog({
                   <span className="text-foreground-subtle">Calculando...</span>
                 </div>
               ) : limitReached ? (
-                <div className="flex items-center gap-2 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2.5 text-sm text-red-400">
+                <div className="flex items-center gap-2 rounded-lg border border-danger/30 bg-danger-muted px-3 py-2.5 text-sm text-danger">
                   <AlertTriangle size={14} />
                   Limite de advertências atingido
                 </div>
@@ -141,7 +141,7 @@ export function IssueWarningDialog({
                   issueWarning.isPending ||
                   isCountLoading
                 }
-                className="bg-accent hover:bg-accent-hover flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium text-black transition disabled:opacity-50"
+                className="bg-accent hover:bg-accent-hover flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium text-white transition disabled:opacity-50"
               >
                 {issueWarning.isPending && (
                   <Loader2 size={14} className="animate-spin" />

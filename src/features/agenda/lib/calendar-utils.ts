@@ -12,19 +12,19 @@ export const CAPTACAO_STATUS_COLORS: Record<
   { bg: string; border: string; text: string }
 > = {
   confirmed: {
-    bg: 'oklch(0.72 0.19 155 / 0.2)',
-    border: 'oklch(0.72 0.19 155)',
-    text: 'oklch(0.72 0.19 155)',
+    bg: '#34D39933',
+    border: '#34D399',
+    text: '#34D399',
   },
   rescheduled: {
-    bg: 'oklch(0.78 0.16 70 / 0.2)',
-    border: 'oklch(0.78 0.16 70)',
-    text: 'oklch(0.78 0.16 70)',
+    bg: '#FBBF2433',
+    border: '#FBBF24',
+    text: '#FBBF24',
   },
   cancelled: {
-    bg: 'oklch(0.65 0.22 25 / 0.2)',
-    border: 'oklch(0.65 0.22 25)',
-    text: 'oklch(0.65 0.22 25)',
+    bg: '#F8717133',
+    border: '#F87171',
+    text: '#F87171',
   },
 }
 

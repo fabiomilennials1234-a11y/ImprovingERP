@@ -164,7 +164,7 @@ export function OnboardingPanel({ client }: OnboardingPanelProps) {
           className={cn(
             'flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition',
             isComplete
-              ? 'bg-accent hover:bg-accent-hover text-black'
+              ? 'bg-accent hover:bg-accent-hover text-white'
               : 'bg-surface-raised text-foreground-subtle cursor-not-allowed',
           )}
         >

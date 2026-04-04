@@ -126,7 +126,7 @@ export function RescheduleDialog({
                   className={inputClassName}
                 />
                 {errors.date && (
-                  <p className="mt-1 text-xs text-red-400">
+                  <p className="mt-1 text-xs text-danger">
                     {errors.date.message}
                   </p>
                 )}
@@ -146,7 +146,7 @@ export function RescheduleDialog({
                   className={inputClassName}
                 />
                 {errors.time && (
-                  <p className="mt-1 text-xs text-red-400">
+                  <p className="mt-1 text-xs text-danger">
                     {errors.time.message}
                   </p>
                 )}
@@ -168,7 +168,7 @@ export function RescheduleDialog({
                 placeholder="Motivo da remarcação..."
               />
               {errors.justification && (
-                <p className="mt-1 text-xs text-red-400">
+                <p className="mt-1 text-xs text-danger">
                   {errors.justification.message}
                 </p>
               )}
@@ -186,7 +186,7 @@ export function RescheduleDialog({
               <button
                 type="submit"
                 disabled={reschedule.isPending}
-                className="bg-accent hover:bg-accent-hover flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium text-black transition disabled:opacity-50"
+                className="bg-accent hover:bg-accent-hover flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium text-white transition disabled:opacity-50"
               >
                 {reschedule.isPending && (
                   <Loader2 size={14} className="animate-spin" />

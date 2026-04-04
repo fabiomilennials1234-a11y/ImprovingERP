@@ -255,7 +255,7 @@ export function CreateEditRecordDialog({
                     onClick={() => {
                       removeBonus(index)
                     }}
-                    className="text-foreground-subtle hover:text-red-400 shrink-0 rounded-md p-1.5 transition"
+                    className="text-foreground-subtle hover:text-danger shrink-0 rounded-md p-1.5 transition"
                     aria-label="Remover bônus"
                   >
                     <Trash2 size={14} />
@@ -309,7 +309,7 @@ export function CreateEditRecordDialog({
                     onClick={() => {
                       removePenalty(index)
                     }}
-                    className="text-foreground-subtle hover:text-red-400 shrink-0 rounded-md p-1.5 transition"
+                    className="text-foreground-subtle hover:text-danger shrink-0 rounded-md p-1.5 transition"
                     aria-label="Remover penalidade"
                   >
                     <Trash2 size={14} />
@@ -352,7 +352,7 @@ export function CreateEditRecordDialog({
               <button
                 type="submit"
                 disabled={isPending}
-                className="bg-accent hover:bg-accent-hover flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium text-black transition disabled:opacity-50"
+                className="bg-accent hover:bg-accent-hover flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium text-white transition disabled:opacity-50"
               >
                 {isPending && <Loader2 size={14} className="animate-spin" />}
                 {isEditing ? 'Salvar' : 'Criar'}

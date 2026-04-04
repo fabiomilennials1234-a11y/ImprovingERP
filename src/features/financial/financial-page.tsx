@@ -60,7 +60,7 @@ export function FinancialPage() {
             onClick={() => {
               setIsCreateOpen(true)
             }}
-            className="bg-accent hover:bg-accent-hover flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium text-black transition"
+            className="bg-accent hover:bg-accent-hover flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium text-white transition"
           >
             <Plus size={16} />
             Novo Registro

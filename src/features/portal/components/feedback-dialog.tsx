@@ -128,7 +128,7 @@ export function FeedbackDialog({
               <button
                 type="submit"
                 disabled={rating < 1 || submitFeedback.isPending}
-                className="bg-accent hover:bg-accent-hover flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium text-black transition disabled:opacity-50"
+                className="bg-accent hover:bg-accent-hover flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium text-white transition disabled:opacity-50"
               >
                 {submitFeedback.isPending && (
                   <Loader2 size={14} className="animate-spin" />

@@ -16,7 +16,7 @@
   --fc-now-indicator-color: var(--color-accent);
   --fc-list-event-hover-bg-color: var(--color-surface-raised);
   --fc-highlight-color: var(--color-accent-muted);
-  --fc-non-business-color: oklch(0.13 0.005 285 / 0.5);
+  --fc-non-business-color: #09011C80;
   --fc-neutral-text-color: var(--color-foreground-muted);
   --fc-small-font-size: 0.8125rem;
 }

@@ -18,7 +18,7 @@ export function PeriodSelector({ value, onChange }: PeriodSelectorProps) {
           className={cn(
             'rounded-md px-3 py-1.5 text-sm font-medium transition',
             period === value
-              ? 'bg-accent text-black'
+              ? 'bg-accent text-white'
               : 'bg-surface-raised text-foreground-muted hover:text-foreground',
           )}
           aria-pressed={period === value}

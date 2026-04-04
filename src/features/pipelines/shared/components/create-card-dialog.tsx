@@ -70,7 +70,7 @@ export function CreateCardDialog({ pipeline }: CreateCardDialogProps) {
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Trigger asChild>
-        <button className="bg-accent hover:bg-accent-hover flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-black transition">
+        <button className="bg-accent hover:bg-accent-hover flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-white transition">
           <Plus size={16} />
           Novo Card
         </button>
@@ -119,7 +119,7 @@ export function CreateCardDialog({ pipeline }: CreateCardDialogProps) {
               <button
                 type="submit"
                 disabled={!projectId || createCard.isPending}
-                className="bg-accent hover:bg-accent-hover flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium text-black transition disabled:opacity-50"
+                className="bg-accent hover:bg-accent-hover flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium text-white transition disabled:opacity-50"
               >
                 {createCard.isPending && <Loader2 size={14} className="animate-spin" />}
                 Criar Card
