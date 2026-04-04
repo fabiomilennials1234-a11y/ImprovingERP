@@ -1,8 +1,11 @@
-import { Loader2, ShieldCheck } from 'lucide-react'
+import { useState } from 'react'
+import { Loader2, ShieldCheck, Trash2 } from 'lucide-react'
+import { toast } from 'sonner'
 import { cn } from '@/shared/lib/cn'
 import { ROLE_LABELS } from '@/shared/lib/constants'
+import { useCurrentUser } from '@/features/auth/hooks'
 import type { User, UserRole } from '@/shared/types'
-import { useAllUsers } from './hooks'
+import { useAllUsers, useDeleteUser } from './hooks'
 import { CreateUserDialog } from './components/create-user-dialog'
 
 const ROLE_BADGE_STYLES: Record<UserRole, string> = {
@@ -22,7 +25,23 @@ function formatDate(iso: string): string {
 }
 
 export function AdminPage() {
+  const currentUser = useCurrentUser()
   const { data: users, isLoading, error, refetch } = useAllUsers()
+  const deleteUser = useDeleteUser()
+  const [confirmingId, setConfirmingId] = useState<string | null>(null)
+
+  function handleDelete(userId: string) {
+    deleteUser.mutate(userId, {
+      onSuccess: () => {
+        toast.success('Usuario excluido')
+        setConfirmingId(null)
+      },
+      onError: (err) => {
+        toast.error(err instanceof Error ? err.message : 'Erro ao excluir')
+        setConfirmingId(null)
+      },
+    })
+  }
 
   if (isLoading) {
     return (
@@ -85,11 +104,23 @@ export function AdminPage() {
                 <th className="text-foreground-muted px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider">
                   Criado em
                 </th>
+                <th className="px-4 py-3 text-right text-xs">
+                  <span className="sr-only">Acoes</span>
+                </th>
               </tr>
             </thead>
             <tbody className="divide-border divide-y">
               {users.map((user) => (
-                <UserRow key={user.id} user={user} />
+                <UserRow
+                  key={user.id}
+                  user={user}
+                  isSelf={user.id === currentUser?.id}
+                  isConfirming={confirmingId === user.id}
+                  isDeleting={deleteUser.isPending && confirmingId === user.id}
+                  onConfirmDelete={() => { setConfirmingId(user.id) }}
+                  onCancelDelete={() => { setConfirmingId(null) }}
+                  onDelete={() => { handleDelete(user.id) }}
+                />
               ))}
             </tbody>
           </table>
@@ -111,7 +142,17 @@ export function AdminPage() {
   )
 }
 
-function UserRow({ user }: { user: User }) {
+interface UserRowProps {
+  user: User
+  isSelf: boolean
+  isConfirming: boolean
+  isDeleting: boolean
+  onConfirmDelete: () => void
+  onCancelDelete: () => void
+  onDelete: () => void
+}
+
+function UserRow({ user, isSelf, isConfirming, isDeleting, onConfirmDelete, onCancelDelete, onDelete }: UserRowProps) {
   return (
     <tr className="hover:bg-surface-raised/50 transition-colors">
       <td className="px-4 py-3">
@@ -148,6 +189,42 @@ function UserRow({ user }: { user: User }) {
         <span className="text-foreground-subtle text-sm">
           {formatDate(user.created_at)}
         </span>
+      </td>
+      <td className="px-4 py-3 text-right">
+        {isSelf ? (
+          <span className="text-foreground-subtle text-xs">Voce</span>
+        ) : isConfirming ? (
+          <div className="flex items-center justify-end gap-2">
+            <button
+              type="button"
+              onClick={onDelete}
+              disabled={isDeleting}
+              className="bg-danger hover:bg-danger/80 flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium text-white transition disabled:opacity-50"
+            >
+              {isDeleting ? (
+                <Loader2 size={12} className="animate-spin" />
+              ) : null}
+              Confirmar
+            </button>
+            <button
+              type="button"
+              onClick={onCancelDelete}
+              disabled={isDeleting}
+              className="text-foreground-muted hover:text-foreground rounded-md px-2 py-1.5 text-xs font-medium transition"
+            >
+              Cancelar
+            </button>
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={onConfirmDelete}
+            className="text-foreground-subtle hover:text-danger rounded-md p-1.5 transition"
+            title="Excluir usuario"
+          >
+            <Trash2 size={14} />
+          </button>
+        )}
       </td>
     </tr>
   )
