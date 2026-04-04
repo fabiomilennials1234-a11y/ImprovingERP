@@ -22,9 +22,6 @@ export function LoginPage() {
     setLoading(true)
 
     try {
-      // Clear any stale session that might block the SDK
-      await supabase.auth.signOut().catch(() => {})
-
       const result = await supabase.auth.signInWithPassword({ email, password })
 
       if (result.error) {
