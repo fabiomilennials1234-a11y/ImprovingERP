@@ -1,7 +1,7 @@
 # Roadmap
 
-**Current Milestone:** M1 — Core Production Flow
-**Status:** In Progress
+**Current Milestone:** All milestones complete
+**Status:** Complete
 
 ---
 
@@ -88,19 +88,20 @@
 
 ### Features
 
-**Client Portal** - PLANNED
+**Client Portal** - COMPLETE
 
-- Dashboard read-only para clientes
-- Status de todos os projetos do cliente
-- Historico de entregas e aprovacoes
-- Submissao de feedback (rating + texto + audio)
+- Aprovacoes pendentes com approve/reject inline
+- Auto-transition apos aprovacao do cliente
+- FeedbackDialog com StarRating (1-5) + texto
+- Historico de aprovacoes e feedbacks passados
 
-**Financial Panel** - PLANNED
+**Financial Panel** - COMPLETE
 
-- Colaborador ve seu extrato mensal
-- Base + bonus - penalidades = net total
-- Historico de meses anteriores
-- Admin gerencia registros financeiros
+- Colaborador ve extrato mensal com expand/collapse (base, bonus, penalidades, net)
+- Admin cria/edita registros com listas dinamicas de bonus/penalidades
+- net_total auto-calculado via trigger no DB
+- Mark as paid com data de pagamento
+- CollaboratorSelector para admin filtrar por colaborador
 
 ---
 
