@@ -3,7 +3,7 @@ import { supabase } from '@/shared/lib/supabase'
 import { useCurrentUser } from '@/features/auth/hooks'
 import type { Feedback } from '@/shared/types'
 
-interface FeedbackWithProject extends Feedback {
+export interface FeedbackWithProject extends Feedback {
   project: {
     id: string
     title: string
