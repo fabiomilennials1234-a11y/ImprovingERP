@@ -77,6 +77,7 @@ export interface Client {
   id: string
   name: string
   contact_email: string | null
+  monthly_value: number
   onboarding_meeting_done: boolean
   onboarding_doc_url: string | null
   created_at: string

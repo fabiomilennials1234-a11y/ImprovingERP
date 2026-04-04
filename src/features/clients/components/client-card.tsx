@@ -31,11 +31,19 @@ export function ClientCard({ client, hasActiveProject }: ClientCardProps) {
             <h3 className="text-foreground text-sm font-medium">
               {client.name}
             </h3>
-            {client.contact_email && (
-              <p className="text-foreground-subtle text-xs">
-                {client.contact_email}
-              </p>
-            )}
+            <div className="flex items-center gap-2">
+              {client.contact_email && (
+                <p className="text-foreground-subtle text-xs">
+                  {client.contact_email}
+                </p>
+              )}
+              {client.monthly_value > 0 && (
+                <span className="text-success text-xs font-medium">
+                  R$ {client.monthly_value.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
+                  /mês
+                </span>
+              )}
+            </div>
           </div>
         </div>
 

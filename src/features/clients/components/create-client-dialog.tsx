@@ -8,6 +8,7 @@ export function CreateClientDialog() {
   const [open, setOpen] = useState(false)
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
+  const [monthlyValue, setMonthlyValue] = useState('')
   const createClient = useCreateClient()
 
   function handleSubmit(e: React.SyntheticEvent) {
@@ -18,6 +19,7 @@ export function CreateClientDialog() {
       {
         name: name.trim(),
         contact_email: email.trim() || null,
+        monthly_value: parseFloat(monthlyValue) || 0,
         onboarding_meeting_done: false,
         onboarding_doc_url: null,
       },
@@ -26,6 +28,7 @@ export function CreateClientDialog() {
           toast.success('Cliente cadastrado')
           setName('')
           setEmail('')
+          setMonthlyValue('')
           setOpen(false)
         },
         onError: () => toast.error('Erro ao cadastrar cliente'),
@@ -91,6 +94,25 @@ export function CreateClientDialog() {
                 onChange={(e) => { setEmail(e.target.value) }}
                 className="bg-background border-border text-foreground placeholder:text-foreground-subtle focus:border-accent focus:ring-accent/20 w-full rounded-lg border px-3 py-2.5 text-sm outline-none transition focus:ring-2"
                 placeholder="contato@empresa.com"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="client-value"
+                className="text-foreground-muted mb-1.5 block text-sm font-medium"
+              >
+                Valor mensal (R$)
+              </label>
+              <input
+                id="client-value"
+                type="number"
+                min="0"
+                step="0.01"
+                value={monthlyValue}
+                onChange={(e) => { setMonthlyValue(e.target.value) }}
+                className="bg-background border-border text-foreground placeholder:text-foreground-subtle focus:border-accent focus:ring-accent/20 w-full rounded-lg border px-3 py-2.5 text-sm outline-none transition focus:ring-2"
+                placeholder="0,00"
               />
             </div>
 
