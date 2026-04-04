@@ -1,17 +1,19 @@
 import { useEffect } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { supabase } from '@/shared/lib/supabase'
+import { useCurrentUser } from '@/features/auth/hooks'
 import type { KanbanCardWithRelations } from '@/features/pipelines/shared/types'
 
 const DASHBOARD_CARDS_KEY = ['dashboard', 'kanban_cards'] as const
 
 export function useDashboardStats() {
+  const user = useCurrentUser()
   const queryClient = useQueryClient()
 
   const query = useQuery({
-    queryKey: DASHBOARD_CARDS_KEY,
+    queryKey: [...DASHBOARD_CARDS_KEY, user?.id],
     queryFn: async () => {
-      const { data, error } = await supabase
+      const result = await supabase
         .from('kanban_cards')
         .select(`
           *,
@@ -26,13 +28,16 @@ export function useDashboardStats() {
         `)
         .order('position', { ascending: true })
 
-      if (error) throw error
-      return data as unknown as KanbanCardWithRelations[]
+      if (result.error) throw result.error
+      return result.data as unknown as KanbanCardWithRelations[]
     },
+    enabled: Boolean(user?.id),
   })
 
   // Realtime subscription — invalidate cache on any change
   useEffect(() => {
+    if (!user?.id) return
+
     const channel = supabase
       .channel('dashboard_kanban_cards')
       .on(
@@ -51,7 +56,7 @@ export function useDashboardStats() {
     return () => {
       void supabase.removeChannel(channel)
     }
-  }, [queryClient])
+  }, [user?.id, queryClient])
 
   return query
 }

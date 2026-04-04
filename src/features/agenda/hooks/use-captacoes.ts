@@ -1,15 +1,18 @@
 import { useMemo } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { supabase } from '@/shared/lib/supabase'
+import { useCurrentUser } from '@/features/auth/hooks'
 import type { CaptacaoWithRelations } from '../types'
 
 const CAPTACOES_KEY = ['captacoes'] as const
 
 export function useCaptacoes(filmmakerFilter?: string) {
+  const user = useCurrentUser()
+
   const query = useQuery({
-    queryKey: [...CAPTACOES_KEY, filmmakerFilter ?? 'all'],
+    queryKey: [...CAPTACOES_KEY, user?.id, filmmakerFilter ?? 'all'],
     queryFn: async () => {
-      const { data, error } = await supabase
+      const result = await supabase
         .from('captacoes')
         .select(`
           *,
@@ -34,9 +37,10 @@ export function useCaptacoes(filmmakerFilter?: string) {
         `)
         .order('scheduled_at', { ascending: true })
 
-      if (error) throw error
-      return data as unknown as CaptacaoWithRelations[]
+      if (result.error) throw result.error
+      return result.data as unknown as CaptacaoWithRelations[]
     },
+    enabled: Boolean(user?.id),
   })
 
   const filtered = useMemo(() => {
