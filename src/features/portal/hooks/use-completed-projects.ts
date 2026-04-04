@@ -14,6 +14,7 @@ export function useCompletedProjects() {
 
   return useQuery({
     queryKey: COMPLETED_PROJECTS_KEY(userId),
+    // RLS policy 'projects_select_client' scopes results to current user's client
     queryFn: async (): Promise<CompletedProject[]> => {
       const result = await supabase
         .from('projects')

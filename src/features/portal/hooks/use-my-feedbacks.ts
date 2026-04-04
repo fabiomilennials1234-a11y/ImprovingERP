@@ -19,6 +19,7 @@ export function useMyFeedbacks() {
 
   return useQuery({
     queryKey: MY_FEEDBACKS_KEY(userId),
+    // RLS policy 'feedbacks_client_select' scopes results to current user's client
     queryFn: async (): Promise<FeedbackWithProject[]> => {
       const result = await supabase
         .from('feedbacks')

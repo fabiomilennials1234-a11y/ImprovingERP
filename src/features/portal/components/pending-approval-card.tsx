@@ -136,7 +136,7 @@ export function PendingApprovalCard({ approval, onActionComplete }: PendingAppro
           </p>
         </div>
 
-        <span className="bg-muted text-muted-foreground shrink-0 rounded-md px-2.5 py-1 text-xs font-medium">
+        <span className="bg-surface-raised text-foreground-muted shrink-0 rounded-md px-2.5 py-1 text-xs font-medium">
           {PIPELINE_LABELS[card.pipeline_type] ?? card.pipeline_type}
         </span>
       </div>

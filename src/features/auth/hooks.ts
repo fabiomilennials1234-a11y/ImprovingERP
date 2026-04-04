@@ -27,15 +27,24 @@ export function useAuthInit() {
       return
     }
 
-    // Safety timeout — never leave the app stuck loading
-    const timeout = setTimeout(() => {
-      const { isLoading } = useAuthStore.getState()
-      if (isLoading) {
-        console.warn('Auth init timeout — forcing loading to false')
-        setLoading(false)
-      }
-    }, 5000)
+    // Eagerly check for existing session (doesn't depend on onAuthStateChange)
+    void supabase.auth.getSession().then(async (result) => {
+      const session = result.data.session
+      setSession(session)
 
+      if (session?.user) {
+        const profile = await fetchUserProfile(session.user.id)
+        setUser(profile)
+      } else {
+        setUser(null)
+      }
+
+      setLoading(false)
+    }).catch(() => {
+      setLoading(false)
+    })
+
+    // Listen for future auth changes (sign-in, sign-out, token refresh)
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange(async (event, session) => {
@@ -56,7 +65,6 @@ export function useAuthInit() {
     })
 
     return () => {
-      clearTimeout(timeout)
       subscription.unsubscribe()
     }
   }, [setSession, setUser, setLoading])

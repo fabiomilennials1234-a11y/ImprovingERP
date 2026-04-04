@@ -8,7 +8,6 @@ import {
   Users,
   AlertTriangle,
   DollarSign,
-  Bell,
   type LucideIcon,
 } from 'lucide-react'
 import type { UserRole } from '@/shared/types'
@@ -69,19 +68,13 @@ const NAV_ITEMS: NavItem[] = [
     label: 'Advertências',
     to: '/warnings',
     icon: AlertTriangle,
-    roles: ['admin'],
+    roles: ['admin', 'redator', 'filmmaker', 'editor'],
   },
   {
     label: 'Financeiro',
     to: '/financial',
     icon: DollarSign,
     roles: ['admin', 'redator', 'filmmaker', 'editor'],
-  },
-  {
-    label: 'Notificações',
-    to: '/notifications',
-    icon: Bell,
-    roles: ['admin', 'redator', 'filmmaker', 'editor', 'cliente'],
   },
 ]
 

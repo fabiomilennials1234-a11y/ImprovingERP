@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { format } from 'date-fns'
 import { ptBR } from 'date-fns/locale'
 import { X, MapPin, Calendar, ArrowRight, RefreshCw } from 'lucide-react'
+import { Link } from '@tanstack/react-router'
 import { cn } from '@/shared/lib/cn'
 import { MAX_RESCHEDULES } from '@/shared/lib/constants'
 import type { CaptacaoWithRelations } from '../types'
@@ -182,8 +183,8 @@ export function CaptacaoPopover({
           {canReschedule ? 'Reagendar' : 'Limite atingido'}
         </button>
 
-        <a
-          href={`/pipeline/${card.pipeline_type}`}
+        <Link
+          to={`/pipeline/${card.pipeline_type}`}
           className={cn(
             'ml-auto flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition',
             'text-accent hover:text-accent/80',
@@ -191,7 +192,7 @@ export function CaptacaoPopover({
         >
           Ver Card
           <ArrowRight size={13} />
-        </a>
+        </Link>
       </div>
     </div>
   )

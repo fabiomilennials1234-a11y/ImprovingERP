@@ -38,7 +38,7 @@ function StageBadge({ stage, pipeline }: { stage: string; pipeline: PipelineType
   const label = config?.label ?? stage
 
   return (
-    <span className="bg-muted text-muted-foreground rounded-md px-2 py-0.5 text-xs font-medium">
+    <span className="bg-surface-raised text-foreground-muted rounded-md px-2 py-0.5 text-xs font-medium">
       {label}
     </span>
   )
@@ -107,7 +107,7 @@ function BlockToggle({
         'flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors',
         isBlocked
           ? 'bg-danger-muted text-danger hover:bg-danger-muted/50'
-          : 'bg-muted text-muted-foreground hover:bg-muted/80',
+          : 'bg-surface-raised text-foreground-muted hover:bg-surface-raised/80',
       )}
     >
       {loading ? (
@@ -174,7 +174,7 @@ function AssigneeSelector({
     <select
       value={currentAssigneeId ?? ''}
       onChange={(e) => void handleChange(e.target.value)}
-      className="bg-muted text-foreground border-border rounded-md border px-2 py-1.5 text-xs"
+      className="bg-surface-raised text-foreground border-border rounded-md border px-2 py-1.5 text-xs"
     >
       <option value="">Sem responsável</option>
       {users?.map((u) => (
@@ -204,7 +204,7 @@ function DetailsTab({
       {/* Pipeline & Cycle */}
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <p className="text-muted-foreground mb-1 text-xs font-medium uppercase tracking-wider">
+          <p className="text-foreground-muted mb-1 text-xs font-medium uppercase tracking-wider">
             Pipeline
           </p>
           <p className="text-foreground text-sm font-medium">
@@ -212,7 +212,7 @@ function DetailsTab({
           </p>
         </div>
         <div>
-          <p className="text-muted-foreground mb-1 text-xs font-medium uppercase tracking-wider">
+          <p className="text-foreground-muted mb-1 text-xs font-medium uppercase tracking-wider">
             Ciclo
           </p>
           <p className="text-foreground text-sm font-medium">
@@ -223,22 +223,22 @@ function DetailsTab({
 
       {/* Dates */}
       <div className="space-y-3">
-        <p className="text-muted-foreground text-xs font-medium uppercase tracking-wider">
+        <p className="text-foreground-muted text-xs font-medium uppercase tracking-wider">
           Datas
         </p>
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-muted-foreground text-xs">Criado em</span>
+            <span className="text-foreground-muted text-xs">Criado em</span>
             <span className="text-foreground text-xs">{formatDate(card.created_at)}</span>
           </div>
           {card.started_at && (
             <div className="flex items-center justify-between">
-              <span className="text-muted-foreground text-xs">Iniciado em</span>
+              <span className="text-foreground-muted text-xs">Iniciado em</span>
               <span className="text-foreground text-xs">{formatDate(card.started_at)}</span>
             </div>
           )}
           <div className="flex items-center justify-between">
-            <span className="text-muted-foreground text-xs">Entrou no estágio</span>
+            <span className="text-foreground-muted text-xs">Entrou no estágio</span>
             <span className="text-foreground text-xs">{formatDate(card.stage_entered_at)}</span>
           </div>
         </div>
@@ -248,14 +248,14 @@ function DetailsTab({
       {slaHours > 0 && (
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <p className="text-muted-foreground text-xs font-medium uppercase tracking-wider">
+            <p className="text-foreground-muted text-xs font-medium uppercase tracking-wider">
               SLA
             </p>
-            <span className="text-muted-foreground text-xs">
+            <span className="text-foreground-muted text-xs">
               {formatTimeRemaining(card.stage_entered_at, slaHours)}
             </span>
           </div>
-          <div className="bg-muted h-2 overflow-hidden rounded-full">
+          <div className="bg-surface-raised h-2 overflow-hidden rounded-full">
             <div
               className={cn(
                 'h-full rounded-full transition-all',
@@ -378,7 +378,7 @@ function ApprovalsTab({
             onChange={(e) => { setFeedback(e.target.value) }}
             placeholder="Feedback (obrigatório para rejeição)"
             rows={3}
-            className="bg-muted border-border text-foreground placeholder:text-muted-foreground w-full rounded-md border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-white/20"
+            className="bg-surface-raised border-border text-foreground placeholder:text-foreground-muted w-full rounded-md border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-accent/20"
           />
           <div className="flex gap-2">
             <button
@@ -416,7 +416,7 @@ function ApprovalsTab({
         <p className="text-foreground text-sm font-medium">Histórico</p>
         {isLoading ? (
           <div className="flex items-center justify-center py-4">
-            <Loader2 className="text-muted-foreground h-5 w-5 animate-spin" />
+            <Loader2 className="text-foreground-muted h-5 w-5 animate-spin" />
           </div>
         ) : approvals && approvals.length > 0 ? (
           <div className="space-y-2">
@@ -429,7 +429,7 @@ function ApprovalsTab({
                     ? 'border-success/30 bg-success-muted'
                     : approval.status === 'rejected'
                       ? 'border-danger/30 bg-danger-muted'
-                      : 'border-border bg-muted',
+                      : 'border-border bg-surface-raised',
                 )}
               >
                 <div className="flex items-center justify-between">
@@ -440,7 +440,7 @@ function ApprovalsTab({
                         ? 'text-success'
                         : approval.status === 'rejected'
                           ? 'text-danger'
-                          : 'text-muted-foreground',
+                          : 'text-foreground-muted',
                     )}
                   >
                     {approval.status === 'approved'
@@ -449,18 +449,18 @@ function ApprovalsTab({
                         ? 'Rejeitado'
                         : 'Pendente'}
                   </span>
-                  <span className="text-muted-foreground text-xs">
+                  <span className="text-foreground-muted text-xs">
                     {formatDate(approval.created_at)}
                   </span>
                 </div>
                 {approval.feedback && (
-                  <p className="text-muted-foreground mt-1 text-xs">{approval.feedback}</p>
+                  <p className="text-foreground-muted mt-1 text-xs">{approval.feedback}</p>
                 )}
               </div>
             ))}
           </div>
         ) : (
-          <p className="text-muted-foreground text-xs">Nenhuma aprovação registrada.</p>
+          <p className="text-foreground-muted text-xs">Nenhuma aprovação registrada.</p>
         )}
       </div>
     </div>
@@ -486,7 +486,7 @@ function ActivityTab({ card }: { card: KanbanCardWithRelations }) {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-8">
-        <Loader2 className="text-muted-foreground h-5 w-5 animate-spin" />
+        <Loader2 className="text-foreground-muted h-5 w-5 animate-spin" />
       </div>
     )
   }
@@ -494,7 +494,7 @@ function ActivityTab({ card }: { card: KanbanCardWithRelations }) {
   if (!logs || logs.length === 0) {
     return (
       <div className="p-4">
-        <p className="text-muted-foreground text-xs">Nenhuma atividade registrada.</p>
+        <p className="text-foreground-muted text-xs">Nenhuma atividade registrada.</p>
       </div>
     )
   }
@@ -505,12 +505,12 @@ function ActivityTab({ card }: { card: KanbanCardWithRelations }) {
         <div key={log.id} className="border-border border-b pb-2 last:border-0">
           <div className="flex items-center justify-between">
             <span className="text-foreground text-xs font-medium">{log.action}</span>
-            <span className="text-muted-foreground text-xs">
+            <span className="text-foreground-muted text-xs">
               {formatDate(log.created_at)}
             </span>
           </div>
           {log.metadata && (
-            <p className="text-muted-foreground mt-0.5 text-xs">
+            <p className="text-foreground-muted mt-0.5 text-xs">
               {JSON.stringify(log.metadata)}
             </p>
           )}
@@ -568,7 +568,7 @@ function MoveToNextFooter({
         type="button"
         onClick={handleMove}
         disabled={isPending}
-        className="bg-primary text-primary-foreground hover:bg-primary/90 flex w-full items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors disabled:opacity-50"
+        className="bg-accent text-white hover:bg-accent/90 flex w-full items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors disabled:opacity-50"
       >
         {isPending ? (
           <Loader2 className="h-4 w-4 animate-spin" />
@@ -626,7 +626,7 @@ export function CardDetailSheet({ card, pipeline, isAdmin, onClose }: CardDetail
         {/* Header */}
         <div className="border-border flex items-start justify-between border-b p-4">
           <div className="min-w-0 flex-1">
-            <p className="text-muted-foreground text-xs font-medium">
+            <p className="text-foreground-muted text-xs font-medium">
               {card.project.client.name}
             </p>
             <h2 className="text-foreground mt-0.5 truncate text-lg font-semibold">
@@ -648,7 +648,7 @@ export function CardDetailSheet({ card, pipeline, isAdmin, onClose }: CardDetail
           <button
             type="button"
             onClick={onClose}
-            className="text-muted-foreground hover:text-foreground ml-2 rounded-md p-1 transition-colors"
+            className="text-foreground-muted hover:text-foreground ml-2 rounded-md p-1 transition-colors"
             aria-label="Fechar"
           >
             <X className="h-5 w-5" />
@@ -676,19 +676,19 @@ export function CardDetailSheet({ card, pipeline, isAdmin, onClose }: CardDetail
           <Tabs.List className="border-border flex shrink-0 border-b">
             <Tabs.Trigger
               value="detalhes"
-              className="text-muted-foreground data-[state=active]:text-foreground data-[state=active]:border-primary flex-1 border-b-2 border-transparent px-4 py-2.5 text-sm font-medium transition-colors"
+              className="text-foreground-muted data-[state=active]:text-foreground data-[state=active]:border-accent flex-1 border-b-2 border-transparent px-4 py-2.5 text-sm font-medium transition-colors"
             >
               Detalhes
             </Tabs.Trigger>
             <Tabs.Trigger
               value="aprovacoes"
-              className="text-muted-foreground data-[state=active]:text-foreground data-[state=active]:border-primary flex-1 border-b-2 border-transparent px-4 py-2.5 text-sm font-medium transition-colors"
+              className="text-foreground-muted data-[state=active]:text-foreground data-[state=active]:border-accent flex-1 border-b-2 border-transparent px-4 py-2.5 text-sm font-medium transition-colors"
             >
               Aprovações
             </Tabs.Trigger>
             <Tabs.Trigger
               value="atividade"
-              className="text-muted-foreground data-[state=active]:text-foreground data-[state=active]:border-primary flex-1 border-b-2 border-transparent px-4 py-2.5 text-sm font-medium transition-colors"
+              className="text-foreground-muted data-[state=active]:text-foreground data-[state=active]:border-accent flex-1 border-b-2 border-transparent px-4 py-2.5 text-sm font-medium transition-colors"
             >
               Atividade
             </Tabs.Trigger>
