@@ -16,6 +16,7 @@ import { EditorPage } from '@/features/pipelines/editor/editor-page'
 import { DashboardPage } from '@/features/dashboard/dashboard-page'
 import { AgendaPage } from '@/features/agenda/agenda-page'
 import { WarningsPage } from '@/features/warnings/warnings-page'
+import { PortalPage } from '@/features/portal/portal-page'
 
 // ── Root ──
 const rootRoute = createRootRoute()
@@ -115,7 +116,7 @@ const portalRoute = createRoute({
   path: '/portal',
   component: () => (
     <RequireAuth roles={['cliente']}>
-      <PageShell title="Meus Projetos" />
+      <PortalPage />
     </RequireAuth>
   ),
 })
