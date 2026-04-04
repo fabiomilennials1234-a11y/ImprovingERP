@@ -104,7 +104,7 @@ export function KanbanBoard({ pipeline }: KanbanBoardProps) {
   }
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex h-[calc(100vh-7.5rem)] flex-col">
       {/* Header */}
       <div className="mb-4 flex items-center justify-between">
         <div>
