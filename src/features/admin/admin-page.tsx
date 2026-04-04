@@ -22,7 +22,7 @@ function formatDate(iso: string): string {
 }
 
 export function AdminPage() {
-  const { data: users, isLoading, error } = useAllUsers()
+  const { data: users, isLoading, error, refetch } = useAllUsers()
 
   if (isLoading) {
     return (
@@ -34,8 +34,17 @@ export function AdminPage() {
 
   if (error) {
     return (
-      <div className="text-danger py-10 text-center text-sm">
-        Erro ao carregar usuários: {error.message}
+      <div className="flex flex-col items-center justify-center gap-4 py-20">
+        <p className="text-danger text-sm font-medium">
+          Erro ao carregar usuarios: {error.message}
+        </p>
+        <button
+          type="button"
+          onClick={() => { void refetch() }}
+          className="bg-surface-raised text-foreground hover:bg-surface-raised/80 rounded-lg px-4 py-2 text-sm font-medium transition"
+        >
+          Tentar novamente
+        </button>
       </div>
     )
   }

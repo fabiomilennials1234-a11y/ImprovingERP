@@ -1,12 +1,13 @@
 import { useQuery } from '@tanstack/react-query'
 import { supabase } from '@/shared/lib/supabase'
+import { useCurrentUser } from '@/features/auth/hooks'
 import type { User } from '@/shared/types'
 
-const ADMIN_USERS_KEY = ['admin', 'users'] as const
-
 export function useAllUsers() {
+  const currentUser = useCurrentUser()
+
   return useQuery({
-    queryKey: [...ADMIN_USERS_KEY],
+    queryKey: ['admin', 'users', currentUser?.id],
     queryFn: async () => {
       const result = await supabase
         .from('users')
@@ -16,5 +17,6 @@ export function useAllUsers() {
       if (result.error) throw result.error
       return result.data as User[]
     },
+    enabled: Boolean(currentUser?.id),
   })
 }
