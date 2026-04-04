@@ -17,6 +17,7 @@ import { DashboardPage } from '@/features/dashboard/dashboard-page'
 import { AgendaPage } from '@/features/agenda/agenda-page'
 import { WarningsPage } from '@/features/warnings/warnings-page'
 import { PortalPage } from '@/features/portal/portal-page'
+import { FinancialPage } from '@/features/financial/financial-page'
 
 // ── Root ──
 const rootRoute = createRootRoute()
@@ -138,7 +139,7 @@ const financialRoute = createRoute({
   path: '/financial',
   component: () => (
     <RequireAuth roles={['admin', 'redator', 'filmmaker', 'editor']}>
-      <PageShell title="Financeiro" />
+      <FinancialPage />
     </RequireAuth>
   ),
 })
@@ -168,16 +169,3 @@ declare module '@tanstack/react-router' {
   }
 }
 
-// ── Temporary page shell (replaced as features are built) ──
-function PageShell({ title }: { title: string }) {
-  return (
-    <div>
-      <h1 className="text-foreground text-xl font-semibold tracking-tight">
-        {title}
-      </h1>
-      <p className="text-foreground-muted mt-1 text-sm">
-        Em construção.
-      </p>
-    </div>
-  )
-}
