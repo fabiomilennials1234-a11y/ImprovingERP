@@ -22,6 +22,9 @@ export function LoginPage() {
     setLoading(true)
 
     try {
+      // Clear any stale session that might block the SDK
+      await supabase.auth.signOut().catch(() => {})
+
       const result = await supabase.auth.signInWithPassword({ email, password })
 
       if (result.error) {
@@ -38,11 +41,9 @@ export function LoginPage() {
   return (
     <div className="flex min-h-screen items-center justify-center px-4">
       <div className="w-full max-w-sm">
-        <div className="mb-10 text-center">
-          <h1 className="text-foreground text-2xl font-semibold tracking-tight">
-            Improving
-          </h1>
-          <p className="text-foreground-muted mt-2 text-sm">
+        <div className="mb-10 flex flex-col items-center">
+          <img src="/logo-white.png" alt="Improving" className="h-7 opacity-90" />
+          <p className="text-foreground-muted mt-3 text-sm">
             Content Production ERP
           </p>
         </div>

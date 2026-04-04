@@ -15,9 +15,7 @@ export function AppLayout() {
       <aside className="bg-surface border-border flex w-60 shrink-0 flex-col border-r">
         {/* Logo */}
         <div className="border-border flex h-14 items-center border-b px-5">
-          <span className="text-foreground text-lg font-semibold tracking-tight">
-            Improving
-          </span>
+          <img src="/logo-white.png" alt="Improving" className="h-5 opacity-90" />
         </div>
 
         {/* Navigation */}
