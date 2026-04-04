@@ -18,6 +18,7 @@ import { AgendaPage } from '@/features/agenda/agenda-page'
 import { WarningsPage } from '@/features/warnings/warnings-page'
 import { PortalPage } from '@/features/portal/portal-page'
 import { FinancialPage } from '@/features/financial/financial-page'
+import { AdminPage } from '@/features/admin/admin-page'
 
 // ── Root ──
 const rootRoute = createRootRoute()
@@ -144,6 +145,17 @@ const financialRoute = createRoute({
   ),
 })
 
+// ── Admin ──
+const adminRoute = createRoute({
+  getParentRoute: () => appLayoutRoute,
+  path: '/admin',
+  component: () => (
+    <RequireAuth roles={['admin']}>
+      <AdminPage />
+    </RequireAuth>
+  ),
+})
+
 // ── Route tree ──
 const routeTree = rootRoute.addChildren([
   authLayoutRoute.addChildren([loginRoute]),
@@ -157,6 +169,7 @@ const routeTree = rootRoute.addChildren([
     portalRoute,
     warningsRoute,
     financialRoute,
+    adminRoute,
   ]),
 ])
 
